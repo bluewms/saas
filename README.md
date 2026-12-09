@@ -18,3 +18,5 @@ Odoo 20 SaaS 管理端、租户扩展和本地开发环境。
 ```
 
 各目录保留原有许可证。依赖来源及提交见[依赖锁](saas-addons/dependencies.lock.json)。自助开通配置、端口和本地隔离环境见[开发环境说明](saas-addons/docs/dev-environment.md)。
+
+云端代码目录、BlueWMS 租户挂载、Git 同步与后续套餐安装见[云端代码维护](saas-addons/docs/cloud-code-sync.md)。

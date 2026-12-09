@@ -1,0 +1,12 @@
+# Optional tenant-side addons. Append after the standard/commerce overlays.
+services:
+  client:
+    environment:
+      ODOO_ADDONS_PATH: /mnt/extra-addons,/mnt/access-addons,/mnt/oca-web,/mnt/bluewms-addons
+    volumes:
+      - type: bind
+        source: ${SAAS_BLUEWMS_ADDONS:?Set the absolute BlueWMS checkout path}
+        target: /mnt/bluewms-addons
+        read_only: true
+        bind:
+          create_host_path: false
