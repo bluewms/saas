@@ -66,3 +66,5 @@ Git 同步和逐库升级方法见[云端代码维护](cloud-code-sync.md)。销
 ## 网站首页
 
 建站向导完成后，已移除 Nginx 中 `location = / { return 302 /price; }` 的旧入口规则。根路径 `/` 现在交给 Odoo 显示新建首页，销售入口仍为 `/price`。Nginx 配置测试及公网首页、销售页、HTTP 转 HTTPS、www 归一化检查通过。修改前的配置保存在 `/srv/bluewms-saas/homepage-fix-20261209/`，后续部署不要恢复该根路径跳转。
+
+网站已启用 English (US) 和简体中文，默认语言仍为英文。此前系统虽已安装 `zh_CN`，网站的语言列表只有英文，导致 `/zh_CN/contactus` 返回 404；添加中文到网站语言后，中文联系页、首页和价格页均返回 200。配置变更及检查记录保存在 `/srv/bluewms-saas/website-language-fix-20261209/`。新建页面的英文模板文案仍需单独翻译，启用语言不会自动翻译用户创建的内容。
