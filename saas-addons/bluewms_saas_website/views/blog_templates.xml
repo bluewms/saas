@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="blog_index" name="BlueWMS blog grid" inherit_id="website_blog.blog_post_short" priority="1000">
+        <xpath expr="//t[@t-set='opt_blog_promoted_post']" position="attributes"><attribute name="t-value">False</attribute></xpath>
+        <xpath expr="//t[@t-set='opt_blog_cards_design']" position="attributes"><attribute name="t-value">True</attribute></xpath>
+    </template>
+    <template id="blog_navigation" name="BlueWMS blog introduction" inherit_id="website_blog.blogs_nav" priority="1000">
+        <xpath expr="//t[@t-set='wblog_all_title_string']" position="replace"><t t-set="wblog_all_title_string">全部博客</t></xpath>
+        <xpath expr="//h1[hasclass('h4-fs')]" position="replace">
+            <div class="o_blue_site_blog_intro"><span class="o_blue_site_eyebrow">FROM THE BLUEWMS BLOG</span><h1>关于软件，也关于仓库。</h1><p>产品动态、真实案例与技术分享。</p></div>
+        </xpath>
+    </template>
+</odoo>

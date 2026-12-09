@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="header" name="BlueWMS website navigation">
+        <div class="o_blue_site_container o_blue_site_nav navbar navbar-expand-lg">
+            <a class="o_blue_site_brand" href="/" aria-label="BlueWMS 首页">
+                <img t-att-src="'/web/image/website/%s/logo' % website.id" alt="BlueWMS" width="164" height="42"/>
+                <span class="o_blue_site_brand_tag">SaaS</span>
+            </a>
+            <button class="o_blue_site_menu_toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="bluewms-site-menu" data-blue-menu-toggle="true"><span/><span/><span/></button>
+            <nav id="bluewms-site-menu" class="o_blue_site_menu top_menu" aria-label="主导航">
+                <t t-foreach="website.menu_id.child_id" t-as="menu">
+                    <a t-att-href="menu.url" t-att-class="'is_active' if menu._is_active() else ''"><span t-field="menu.name"/></a>
+                </t>
+                <div class="o_blue_site_mobile_actions"><a href="/my/builds">我的工作台</a><a href="/price">立即选购 <span aria-hidden="true">↗</span></a></div>
+            </nav>
+            <div class="o_blue_site_nav_actions">
+                <a t-if="env.user._is_public()" class="o_blue_site_login" href="/web/login">登录</a>
+                <a t-else="" class="o_blue_site_login" href="/my/builds">我的工作台</a>
+                <a class="o_blue_site_button o_blue_site_button_small" href="/price">立即选购 <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </template>
+
+    <template id="footer" name="BlueWMS website footer">
+        <div class="o_blue_site_container">
+            <div class="o_blue_site_footer_top">
+                <div><a class="o_blue_site_footer_brand" href="/">BlueWMS<span>®</span></a><p>让仓储更有序，<br/>让物流更简单。</p></div>
+                <div><h3>软件与 SaaS</h3><a href="/software">产品能力</a><a href="/saas">SaaS 云端开通</a><a href="/price">套餐与价格</a><a href="/my/builds">我的工作台</a></div>
+                <div><h3>了解更多</h3><a href="/blog">博客与产品动态</a><a href="/software#integration">系统与设备连接</a><a href="/contactus">联系 BlueWMS</a><a href="/privacy">隐私政策</a></div>
+                <div><h3>与我们聊聊</h3><a class="o_blue_site_footer_email" href="mailto:lang@bluewms.com">lang@bluewms.com <span aria-hidden="true">↗</span></a><a href="tel:4008533551">400 853 3551</a><p class="o_blue_site_footer_address">中国 · 宁波<br/>鄞州区龙兴路 6 号</p></div>
+            </div>
+            <div class="o_blue_site_footer_bottom"><span>© 2026 宁波宝蓝物流科技有限公司</span><span>BlueWMS 软件与 SaaS · 基于 Odoo 的模块化架构</span><a href="/web/login">账户登录 ↗</a></div>
+        </div>
+    </template>
+
+    <template id="website_layout" name="BlueWMS site layout" inherit_id="website.layout" priority="10000">
+        <xpath expr="//body" position="attributes"><attribute name="t-att-class">(body_classname or '') + ' o_blue_site_shell'</attribute></xpath>
+        <xpath expr="//header[@id='top']" position="replace">
+            <header id="top" t-if="not no_header" class="o_blue_site_header o_no_autohide_menu" data-anchor="true" data-name="Header"><t t-call="bluewms_saas_website.header"/></header>
+        </xpath>
+        <xpath expr="//footer[@id='bottom']" position="replace">
+            <footer id="bottom" t-if="not no_footer" class="o_footer o_blue_site_footer" data-anchor="true" data-name="Footer"><t t-call="bluewms_saas_website.footer"/></footer>
+        </xpath>
+    </template>
+
+    <template id="cta" name="BlueWMS shared call to action">
+        <section class="o_blue_site_cta" data-snippet="s_text_block" data-name="开始使用 BlueWMS">
+            <div class="o_blue_site_container o_blue_site_cta_inner"><div><span class="o_blue_site_eyebrow">YOUR NEXT WAREHOUSE STARTS HERE</span><h2>下一步，让仓库连接起来。</h2><p>从一套 BlueWMS SaaS 套餐开始，逐步构建适合你的仓储流程。</p></div><a class="o_blue_site_button o_blue_site_button_white" href="/price">查看套餐，开始使用 <span aria-hidden="true">↗</span></a></div>
+        </section>
+    </template>
+</odoo>
