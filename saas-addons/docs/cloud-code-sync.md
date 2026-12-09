@@ -74,7 +74,7 @@ staging_compose up -d --no-deps --wait client
 
 SaaS 已有 `saas.template.is_package`、`template_module_ids`、月/年价格和远程模板部署，可组合多个模块。后续创建独立 BlueWMS 模板，在其中安装所需业务模块并等待部署就绪，再配置套餐销售。
 
-建议先验收以下组合，Odoo 会递归安装其声明的依赖：
+套餐可按以下能力组合，Odoo 会递归安装其声明的依赖。本轮测试模板选择仓库中的全部 30 个 BlueWMS/MuK 模块。
 
 | 能力 | 套餐主要模块 |
 | --- | --- |
@@ -84,8 +84,8 @@ SaaS 已有 `saas.template.is_package`、`template_module_ids`、月/年价格�
 | ERP | `blue_erp_interface`、`blue_erp_inventory` |
 | AI 与界面 | `blue_ai_client`、按需选择 `muk_ai_skills`、`blue_web_theme`、`muk_web_theme` |
 
-当前 SaaS 的 `saas_expiration` 会强制给客户模板安装 `web_responsive`。使用 MuK 主题前须在新模板库核验二者的导航、布局和资源组合。AI 云端连接、知识权限、ERP 和设备参数也要按客户配置，Git 挂载不能代替这些配置。
+当前 SaaS 的 `saas_expiration` 会强制给客户模板安装 `web_responsive`。本轮已验证它与 MuK 主题同装，以及浅色、深色资源包编译；导航布局和浏览器交互还需单独验收。AI 云端连接、知识权限、ERP 和设备参数也要按客户配置，Git 挂载不能代替这些配置。
 
-本次仅完成代码同步和挂载准备：容器可解析 30 个 BlueWMS/MuK addon，声明依赖闭包共 54 个模块，未发现缺失的 addon 或声明的 Python 依赖。该检查不加载业务 registry、不证明套餐安装成功；未建立或发布 BlueWMS 套餐。现有 CRM 租户的模块安装清单保持原样。
+独立测试套餐 `BlueWMS Integration Test 20261209` 已创建，模板 ID 为 `2`，部署 ID 为 `3`，数据库为 `bluewms_saas_test_template_20261209`。30 个目标模块全部安装成功，连同 Odoo 和 SaaS 依赖共安装 85 个模块；部署为就绪，无待安装或待升级模块。套餐未上架且不可销售，现有 CRM 租户的模块清单和原商机保持原样。具体版本、检查范围和证据位置见[测试套餐验收](bluewms-package-validation.md)。
 
 只读检查器 [check-mounted-addons.py](../scripts/cloud/check-mounted-addons.py) 可通过标准输入在 client 内运行。服务器检查结果与前后基线保存在 `/srv/bluewms-saas/code-sync/`。
