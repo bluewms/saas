@@ -103,3 +103,23 @@ Operational backups, exports, screenshots and machine-readable evidence are kept
 outside Git under the dated `website-redesign` directory on the operator machine
 and `/srv/bluewms-saas/website-redesign-20261209` on the SaaS host. No credentials or
 customer article exports belong in this repository.
+
+## Production release: 2026-12-09
+
+Published at `https://parallelworldsport.com/` with runtime source revision
+`e531f8d111e28095098b2962e58abd24aa988581` (previous runtime
+`0d4e1b42808b62d8963c55f0f7373699872485bb`). A fresh paired backup is retained in
+`/srv/bluewms-saas/website-redesign-20261209/production-release/` before installation.
+Its PostgreSQL archive list was verified. Preview is stopped and stays private.
+
+Public browser checks passed on all six pages at desktop/mobile widths, including
+calculator totals, cart entry and free-trial signup entry. All nine published
+articles and their original-path 301 redirects passed; all 17 drafts returned
+anonymous 404. All 26 original created/published timestamps still matched after
+public access, and all 41 original/static attachment checksums matched. Root now
+returns the homepage directly; `/zh_CN/contactus` redirects to the working contact
+page. Master admin login, existing portal SSO and tenant inventory also passed.
+The client retains 93 installed modules and the package template retains 86.
+All five production containers are healthy. No payment or signup email was sent
+by these release checks. Bank transfer provider 23 remains live/published, with
+manual receipt verification and the formal bank account still to be supplied.
