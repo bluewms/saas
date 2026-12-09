@@ -86,6 +86,6 @@ SaaS 已有 `saas.template.is_package`、`template_module_ids`、月/年价格�
 
 当前 SaaS 的 `saas_expiration` 会强制给客户模板安装 `web_responsive`。本轮已验证它与 MuK 主题同装，以及浅色、深色资源包编译；导航布局和浏览器交互还需单独验收。AI 云端连接、知识权限、ERP 和设备参数也要按客户配置，Git 挂载不能代替这些配置。
 
-独立测试套餐 `BlueWMS Integration Test 20261209` 已创建，模板 ID 为 `2`，部署 ID 为 `3`，数据库为 `bluewms_saas_test_template_20261209`。30 个目标模块全部安装成功，连同 Odoo 和 SaaS 依赖共安装 85 个模块；部署为就绪，无待安装或待升级模块。套餐未上架且不可销售，现有 CRM 租户的模块清单和原商机保持原样。具体版本、检查范围和证据位置见[测试套餐验收](bluewms-package-validation.md)。
+独立模板 ID 为 `2`，部署 ID 为 `3`，数据库为 `bluewms_saas_test_template_20261209`。首次验收时 30 个目标模块全部安装成功，连同 Odoo 和 SaaS 依赖共安装 85 个模块；部署为就绪，无待安装或待升级模块。具体版本、检查范围和证据位置见[测试套餐验收](bluewms-package-validation.md)。随后按用户要求上架为 `BlueWMS 30 模块套餐`，原 CRM 测试租户已备份并切换，当前销售和支付配置见[上架记录](bluewms-sales.md)。
 
 只读检查器 [check-mounted-addons.py](../scripts/cloud/check-mounted-addons.py) 可通过标准输入在 client 内运行。服务器检查结果与前后基线保存在 `/srv/bluewms-saas/code-sync/`。
