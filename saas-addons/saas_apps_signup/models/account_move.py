@@ -22,6 +22,7 @@ class AccountMove(models.Model):
             )
             orders = pending_plans.sale_line_ids.order_id
             for order in orders:
+                order._validate_saas_subscription()
                 plan_lines = pending_plans.filtered(lambda line: order in line.sale_line_ids.order_id)
                 periods = {plans[line.product_id.id] for line in plan_lines}
                 if len(periods) != 1:
@@ -60,6 +61,8 @@ class AccountMove(models.Model):
                     'name': self.env._("%s's SaaS Contract", order.partner_id.name),
                     'partner_id': order.partner_id.id,
                     'company_id': order.company_id.id,
+                    'pricelist_id': order.pricelist_id.id,
+                    'currency_id': invoice.currency_id.id,
                     'contract_line_fixed_ids': [(0, 0, vals) for vals in contract_lines],
                     'line_recurrence': False,
                     'build_id': build.id,

@@ -7,7 +7,7 @@ from odoo.exceptions import ValidationError
 
 _SAAS_SIGNUP_OPTIONS = {
     'database_name', 'operator_id', 'sale_order_id', 'period', 'max_users_limit',
-    'installing_modules', 'saas_template_id',
+    'installing_modules', 'saas_template_id', 'pricelist_id',
 }
 
 
@@ -91,5 +91,6 @@ class ResUsers(models.Model):
                     build, int(options.get('max_users_limit') or 1), options['period'],
                     installing_modules=(options.get('installing_modules') or '').split(','),
                     saas_template_id=options.get('saas_template_id'),
+                    pricelist_id=options.get('pricelist_id'),
                 )
         self.saas_pending_signup = False

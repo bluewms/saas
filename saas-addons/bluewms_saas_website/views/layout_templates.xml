@@ -2,21 +2,29 @@
 <odoo>
     <template id="header" name="BlueWMS website navigation">
         <div class="o_blue_site_container o_blue_site_nav navbar navbar-expand-lg">
-            <a class="o_blue_site_brand" href="/" aria-label="BlueWMS 首页">
+            <a class="o_blue_site_brand" href="/" aria-label="BlueWMS home">
                 <img t-att-src="'/web/image/website/%s/logo' % website.id" alt="BlueWMS" width="164" height="42"/>
-                <span class="o_blue_site_brand_tag">SaaS</span>
+                <span class="o_blue_site_brand_tag">AI + SaaS</span>
             </a>
-            <button class="o_blue_site_menu_toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="bluewms-site-menu" data-blue-menu-toggle="true"><span/><span/><span/></button>
-            <nav id="bluewms-site-menu" class="o_blue_site_menu top_menu" aria-label="主导航">
+            <button class="o_blue_site_menu_toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bluewms-site-menu" data-blue-menu-toggle="true"><span/><span/><span/></button>
+            <nav id="bluewms-site-menu" class="o_blue_site_menu top_menu" aria-label="Main navigation">
                 <t t-foreach="website.menu_id.child_id" t-as="menu">
-                    <a t-att-href="menu.url" t-att-class="'is_active' if menu._is_active() else ''"><span t-field="menu.name"/></a>
+                    <div t-if="menu.child_id" class="o_blue_site_nav_group">
+                        <button type="button" t-att-class="'o_blue_site_nav_parent is_active' if menu._is_active() else 'o_blue_site_nav_parent'" data-blue-submenu-toggle="true" aria-expanded="false" t-att-aria-controls="'bluewms-submenu-%s' % menu.id"><span t-field="menu.name"/><span aria-hidden="true">⌄</span></button>
+                        <div class="o_blue_site_submenu" t-att-id="'bluewms-submenu-%s' % menu.id" hidden="hidden">
+                            <a t-att-href="menu.url" class="o_blue_site_submenu_overview">All products <span aria-hidden="true">↗</span></a>
+                            <a t-foreach="menu.child_id" t-as="product" t-att-href="product.url" t-att-class="'is_active' if product._is_active() else ''"><span t-field="product.name"/><small t-if="product.url == '/software'">Partner development and on-site deployment support</small><small t-elif="product.url == '/saas'">AI-powered customizable SaaS</small><small t-elif="product.url == '/wcs-link'">Connect business operations to equipment execution</small><small t-elif="product.url == '/blue-dts'">Warehouse simulation and digital twins</small></a>
+                        </div>
+                    </div>
+                    <a t-else="" t-att-href="menu.url" t-att-class="'is_active' if menu._is_active() else ''"><span t-field="menu.name"/></a>
                 </t>
-                <div class="o_blue_site_mobile_actions"><a href="/my/builds">我的工作台</a><a href="/price">立即选购 <span aria-hidden="true">↗</span></a></div>
+                <div class="o_blue_site_mobile_actions"><a href="/my/builds">My workspace</a><a href="/price">Choose a plan <span aria-hidden="true">↗</span></a></div>
             </nav>
             <div class="o_blue_site_nav_actions">
-                <a t-if="env.user._is_public()" class="o_blue_site_login" href="/web/login">登录</a>
-                <a t-else="" class="o_blue_site_login" href="/my/builds">我的工作台</a>
-                <a class="o_blue_site_button o_blue_site_button_small" href="/price">立即选购 <span aria-hidden="true">↗</span></a>
+                <div class="o_blue_site_languages" t-translation="off"><a data-blue-language="zh" t-att-href="url_localized(lang_code='zh_CN', prefetch_langs=True, force_default_lang=True)" t-att-class="'is_active' if lang == 'zh_CN' else ''">中文</a><span>/</span><a data-blue-language="en" t-att-href="url_localized(lang_code='en_US', prefetch_langs=True, force_default_lang=True)" t-att-class="'is_active' if lang == 'en_US' else ''">EN</a></div>
+                <a t-if="env.user._is_public()" class="o_blue_site_login" href="/web/login">Log in</a>
+                <a t-else="" class="o_blue_site_login" href="/my/builds">My workspace</a>
+                <a class="o_blue_site_button o_blue_site_button_small" href="/price"><span class="o_blue_site_full_cta">Choose a plan</span><span class="o_blue_site_short_cta">Plans</span> <span aria-hidden="true">↗</span></a>
             </div>
         </div>
     </template>
@@ -24,12 +32,12 @@
     <template id="footer" name="BlueWMS website footer">
         <div class="o_blue_site_container">
             <div class="o_blue_site_footer_top">
-                <div><a class="o_blue_site_footer_brand" href="/">BlueWMS<span>®</span></a><p>让仓储更有序，<br/>让物流更简单。</p></div>
-                <div><h3>软件与 SaaS</h3><a href="/software">产品能力</a><a href="/saas">SaaS 云端开通</a><a href="/price">套餐与价格</a><a href="/my/builds">我的工作台</a></div>
-                <div><h3>了解更多</h3><a href="/blog">博客与产品动态</a><a href="/software#integration">系统与设备连接</a><a href="/contactus">联系 BlueWMS</a><a href="/privacy">隐私政策</a></div>
-                <div><h3>与我们聊聊</h3><a class="o_blue_site_footer_email" href="mailto:lang@bluewms.com">lang@bluewms.com <span aria-hidden="true">↗</span></a><a href="tel:4008533551">400 853 3551</a><p class="o_blue_site_footer_address">中国 · 宁波<br/>鄞州区龙兴路 6 号</p></div>
+                <div><a class="o_blue_site_footer_brand" href="/">BlueWMS<span>®</span></a><p>A more organized warehouse.<br/>Simpler logistics.</p></div>
+                <div><h3>Products</h3><a href="/software">BlueWMS+ · Partner solutions</a><a href="/saas">BlueWMS SaaS · AI customization</a><a href="/wcs-link">WCS Link</a><a href="/blue-dts">Blue DTS</a></div>
+                <div><h3>Explore</h3><a href="/blog">Blog and product updates</a><a href="/price">SaaS plans and pricing</a><a href="/contactus#about">About BlueWMS</a><a href="/contactus">Contact BlueWMS</a><a href="/privacy">Privacy policy</a></div>
+                <div><h3>Let's talk</h3><a class="o_blue_site_footer_email" href="mailto:lang@bluewms.com">lang@bluewms.com <span aria-hidden="true">↗</span></a><a href="tel:4008533551">400 853 3551</a><p class="o_blue_site_footer_address">Ningbo, China<br/>6 Longxing Road, Yinzhou District</p></div>
             </div>
-            <div class="o_blue_site_footer_bottom"><span>© 2026 宁波宝蓝物流科技有限公司</span><span>BlueWMS 软件与 SaaS · 基于 Odoo 的模块化架构</span><a href="/web/login">账户登录 ↗</a></div>
+            <div class="o_blue_site_footer_bottom"><span>© 2026 Ningbo Blue Logistics Technology Co., Ltd.</span><span>BlueWMS software and SaaS · Modular architecture built on Odoo</span><a href="/web/login">Account login ↗</a></div>
         </div>
     </template>
 
@@ -44,8 +52,8 @@
     </template>
 
     <template id="cta" name="BlueWMS shared call to action">
-        <section class="o_blue_site_cta" data-snippet="s_text_block" data-name="开始使用 BlueWMS">
-            <div class="o_blue_site_container o_blue_site_cta_inner"><div><span class="o_blue_site_eyebrow">YOUR NEXT WAREHOUSE STARTS HERE</span><h2>下一步，让仓库连接起来。</h2><p>从一套 BlueWMS SaaS 套餐开始，逐步构建适合你的仓储流程。</p></div><a class="o_blue_site_button o_blue_site_button_white" href="/price">查看套餐，开始使用 <span aria-hidden="true">↗</span></a></div>
+        <section class="o_blue_site_cta" data-snippet="s_text_block" data-name="Get started with BlueWMS">
+            <div class="o_blue_site_container o_blue_site_cta_inner"><div><span class="o_blue_site_eyebrow">YOUR NEXT WAREHOUSE STARTS HERE</span><h2>Connect your next warehouse.</h2><p>Start with BlueWMS SaaS and build the warehouse workflows your business needs.</p></div><a class="o_blue_site_button o_blue_site_button_white" href="/price">Choose a plan and get started <span aria-hidden="true">↗</span></a></div>
         </section>
     </template>
 </odoo>

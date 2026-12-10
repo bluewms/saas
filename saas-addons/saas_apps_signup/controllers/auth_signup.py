@@ -7,6 +7,7 @@ from odoo.addons.auth_signup_verify_email.controllers.main import SignupVerifyEm
 import logging
 
 from ..exceptions import OperatorNotAvailable
+from .pricing import website_pricelist
 
 
 try_now_args = ("installing_modules", "max_users_limit", "period")
@@ -19,6 +20,7 @@ EXTRA_SIGN_UP_REQUEST_PARAMS = try_now_args + (
     "country_code",
 
     "saas_template_id",
+    "pricelist_id",
     "sale_order_id",
     "operator_id",
 )
@@ -50,6 +52,8 @@ class Main(SignupVerifyEmail):
                 )
             except (KeyError, ValueError, TypeError):
                 valid = False
+            if valid:
+                d['pricelist_id'] = website_pricelist(d.get('pricelist_id')).id
             if not valid:
                 raise ValidationError(request.env._('Choose a valid trial package, period, and user limit.'))
 

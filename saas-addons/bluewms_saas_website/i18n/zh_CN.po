@@ -1,0 +1,1505 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BlueWMS SaaS Website 20.0\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "30 BlueWMS / MuK modules, with five AI domains for putaway, WCS, ERP, device protocols and barcode rules."
+msgstr "30 个 BlueWMS / MuK 模块，以五类 AI 入口适配上架、WCS、ERP、设备协议与条码规则。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "30 software modules in one package. Subscribe monthly or annually."
+msgstr "30 个软件模块，一套完整套餐。按月或按年订阅。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.products
+msgid "<b>Blue DTS <small>Connected simulation</small></b><span>3D scenes · AGV simulation · Scenario validation</span>"
+msgstr "<b>Blue DTS <small>联动仿真</small></b><span>三维场景 · AGV 模拟 · 方案验证</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.products
+msgid "<b>BlueWMS+ / BlueWMS SaaS</b><span>Inventory · Documents · Business rules · AI customization</span>"
+msgstr "<b>BlueWMS+ / BlueWMS SaaS</b><span>库存 · 单据 · 业务规则 · AI 定制</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "<b>BlueWMS</b><span>Inventory, documents and workflow requirements</span>"
+msgstr "<b>BlueWMS</b><span>库存、单据与作业需求</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.product_cards
+msgid "<b>Built for your next project <span>↗</span></b>"
+msgstr "<b>为伙伴的项目而定制 <span>↗</span></b>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.product_cards
+msgid "<b>Connect operations and equipment <span>↗</span></b>"
+msgstr "<b>连接业务与设备 <span>↗</span></b>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.workspace_visual
+msgid "<b>Connect software to operations</b><small>ERP / PDA / WCS / AI</small>"
+msgstr "<b>连接软件与现场</b><small>ERP / PDA / WCS / AI</small>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "<b>Describe the business need</b><span>→</span><b>AI generates a draft</b><span>→</span><b>Test and validate</b><span>→</span><b>Review and publish</b>"
+msgstr "<b>用业务语言描述</b><span>→</span><b>AI 生成定制草稿</b><span>→</span><b>试算与验证</b><span>→</span><b>人工审核发布</b>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.product_cards
+msgid "<b>Explore customizable SaaS <span>↗</span></b>"
+msgstr "<b>了解可定制的 SaaS <span>↗</span></b>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.product_cards
+msgid "<b>Explore your digital warehouse <span>↗</span></b>"
+msgstr "<b>探索仓库的数字空间 <span>↗</span></b>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "<b>On-site systems / AGVs / Automation</b><span>Dispatch, actions and live status</span>"
+msgstr "<b>现场系统 / AGV / 自动化设备</b><span>调度、动作与现场状态</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "<b>WCS Link</b><span>Equipment tasks and execution feedback</span>"
+msgstr "<b>WCS Link</b><span>设备任务与执行反馈</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.products
+msgid "<b>WCS Link</b><span>Task orchestration · Equipment execution · Feedback</span>"
+msgstr "<b>WCS Link</b><span>任务编排 · 设备执行 · 状态反馈</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.workspace_visual
+msgid "<i>⌘</i><b>Equipment coordination</b><small>Tasks · Status · Feedback</small>"
+msgstr "<i>⌘</i><b>设备协同</b><small>任务 · 状态 · 回执</small>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.workspace_visual
+msgid "<i>▦</i><b>Visible inventory</b><small>Locations · Batches · Packages</small>"
+msgstr "<i>▦</i><b>库存可见</b><small>库位 · 批次 · 包裹</small>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.workspace_visual
+msgid "<i>✓</i><b>Connected operations</b><small>Receiving · Putaway · Shipping</small>"
+msgstr "<i>✓</i><b>作业闭环</b><small>收货 · 上架 · 出库</small>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "<small>Adapt barcode parsing and operation selection</small>"
+msgstr "<small>适配条码解析与作业选择</small>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "<small>Adapt fields, messages and result checks</small>"
+msgstr "<small>适配字段、报文与结果判断</small>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "<small>BUSINESS SYSTEMS</small><b>ERP / Business systems</b><span>Receiving, shipping, transfers and result synchronization</span>"
+msgstr "<small>BUSINESS SYSTEMS</small><b>ERP / 业务系统</b><span>入库、出库、调拨与结果同步</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "<small>Barcode operations / Package tracking / Stock counts</small>"
+msgstr "<small>条码作业 / 包裹追踪 / 扫码盘点</small>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "<small>Compose workflow steps and dependencies</small>"
+msgstr "<small>组合任务步骤与执行依赖</small>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "<small>Concept illustration of connected simulation</small>"
+msgstr "<small>联动仿真概念示意</small>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "<small>Configure requests, responses and callbacks</small>"
+msgstr "<small>配置请求、响应与回调转换</small>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "<small>Customize location filtering and ranking</small>"
+msgstr "<small>调整候选库位的筛选与排序</small>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "<small>ERP interfaces / WCS orchestration / Device protocols</small>"
+msgstr "<small>ERP 接口 / WCS 编排 / 设备协议</small>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "<small>EXECUTION LAYER</small><b>WCS / Automation</b><span>Equipment tasks, protocols and execution feedback</span>"
+msgstr "<small>EXECUTION LAYER</small><b>WCS / 自动化设备</b><span>设备任务、协议与执行回执</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.workspace_visual
+msgid "<small>OVERVIEW</small><strong>Every item has a traceable story.</strong>"
+msgstr "<small>OVERVIEW</small><strong>每一件货，都有迹可循。</strong>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "<small>Stock foundation / Locations / Counting / Putaway</small>"
+msgstr "<small>库存基础 / 库位管理 / 盘库 / 上架策略</small>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "<small>WAREHOUSE OPERATIONS</small><b>BlueWMS</b><span>Inventory · Documents · Rules · Operations</span>"
+msgstr "<small>WAREHOUSE OPERATIONS</small><b>BlueWMS</b><span>库存 · 单据 · 规则 · 作业</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.header
+msgid "<span class=\"o_blue_site_full_cta\">Choose a plan</span><span class=\"o_blue_site_short_cta\">Plans</span> <span aria-hidden=\"true\">↗</span>"
+msgstr "<span class=\"o_blue_site_full_cta\">立即选购</span><span class=\"o_blue_site_short_cta\">套餐</span> <span aria-hidden=\"true\">↗</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.product_cards
+msgid "<span class=\"o_blue_site_icon\">⌘</span><span class=\"o_blue_site_product_type\">Automation execution</span>"
+msgstr "<span class=\"o_blue_site_icon\">⌘</span><span class=\"o_blue_site_product_type\">自动化执行连接</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.product_cards
+msgid "<span class=\"o_blue_site_icon\">▦</span><span class=\"o_blue_site_product_type\">Partner customization</span>"
+msgstr "<span class=\"o_blue_site_icon\">▦</span><span class=\"o_blue_site_product_type\">合作伙伴定制</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.product_cards
+msgid "<span class=\"o_blue_site_icon\">◈</span><span class=\"o_blue_site_product_type\">Warehouse simulation</span>"
+msgstr "<span class=\"o_blue_site_icon\">◈</span><span class=\"o_blue_site_product_type\">仓库仿真</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.product_cards
+msgid "<span class=\"o_blue_site_icon\">✦</span><span class=\"o_blue_site_product_type\">Standard foundation · AI customization</span>"
+msgstr "<span class=\"o_blue_site_icon\">✦</span><span class=\"o_blue_site_product_type\">标准底座 · AI 定制</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "<span class=\"o_blue_site_scan_status\">✓ Connect scans to real operations</span>"
+msgstr "<span class=\"o_blue_site_scan_status\">✓ 让扫描落到真实作业</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "<span class=\"o_blue_site_text_link\">Read article <b>↗</b></span>"
+msgstr "<span class=\"o_blue_site_text_link\">阅读文章 <b>↗</b></span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.workspace_visual
+msgid "<span class=\"o_blue_site_workspace_dots\">● ● ●</span><span>BlueWMS / Warehouse workspace</span><span class=\"o_blue_site_live\"><i/> WORKSPACE</span>"
+msgstr "<span class=\"o_blue_site_workspace_dots\">● ● ●</span><span>BlueWMS / 仓库工作台</span><span class=\"o_blue_site_live\"><i/> WORKSPACE</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "<span hidden=\"hidden\" data-blue-selected-label=\"true\">Plan selected</span><span hidden=\"hidden\" data-blue-select-label=\"true\">Choose this plan</span><span hidden=\"hidden\" data-blue-period-text=\"month\">month</span><span hidden=\"hidden\" data-blue-period-text=\"year\">year</span>"
+msgstr "<span hidden=\"hidden\" data-blue-selected-label=\"true\">已选择此套餐</span><span hidden=\"hidden\" data-blue-select-label=\"true\">点击选择套餐</span><span hidden=\"hidden\" data-blue-period-text=\"month\">月</span><span hidden=\"hidden\" data-blue-period-text=\"year\">年</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "<span id=\"box-period\" class=\"o_blue_site_engine_value\">month</span>"
+msgstr "<span id=\"box-period\" class=\"o_blue_site_engine_value\">月</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "<span id=\"users-qty\">1</span> <span>users · Base subscription included</span>"
+msgstr "<span id=\"users-qty\">1</span> <span>位用户 · 已含基础订阅</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "<span/>3D simulation and digital twins"
+msgstr "<span/>三维仿真与数字孪生"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "<span/>First month free · Flexible business rules"
+msgstr "<span/>首月免费 · 灵活定制业务规则"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "<span/>Modular warehouse software · Our own AI customization"
+msgstr "<span/>模块化仓储软件 · 自研 AI 自然语言定制"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "<span>30 modules + Odoo / SaaS dependencies</span><b class=\"o_blue_site_package_selection\">Choose this plan</b>"
+msgstr "<span>30 个模块＋Odoo / SaaS 基础依赖</span><b class=\"o_blue_site_package_selection\">点击选择套餐</b>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.workspace_visual
+msgid "<span><i/>Confirm receipt</span><b>→</b><span><i/>Apply putaway rules</span><b>→</b><span><i/>Record inventory</span><b>→</b><span><i/>Synchronize status</span>"
+msgstr "<span><i/>收货确认</span><b>→</b><span><i/>策略上架</span><b>→</b><span><i/>库存入账</span><b>→</b><span><i/>状态同步</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "<span>BLUEWMS SAAS</span><span>Your software foundation</span>"
+msgstr "<span>BLUEWMS SAAS</span><span>你的软件基础套餐</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "<span>Base subscription</span>"
+msgstr "<span>基础订阅费</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "<span>ERP systems</span><b>＋</b><span>Inventory and locations</span><b>＋</b><span>PDA barcodes</span><b>＋</b><span>WCS and equipment</span><b>＋</b><span>AI configuration</span>"
+msgstr "<span>ERP 系统</span><b>＋</b><span>库存与库位</span><b>＋</b><span>PDA 条码</span><b>＋</b><span>WCS 与设备</span><b>＋</b><span>AI 配置</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.workspace_visual
+msgid "<span>Main warehouse ▾</span>"
+msgstr "<span>主仓库 ▾</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "<span>Understand the operation</span><span>Connect partners</span><span>Keep evolving</span>"
+msgstr "<span>理解现场</span><span>连接伙伴</span><span>持续演进</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "<span>User subscriptions</span>"
+msgstr "<span>用户订阅费</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "<span>Warehouse layout</span><b>↔</b><span>WCS tasks</span><b>↔</b><span>AGV simulation</span>"
+msgstr "<span>仓库布局</span><b>↔</b><span>WCS 任务</span><b>↔</b><span>AGV 模拟</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.footer
+msgid "<span>© 2026 Ningbo Blue Logistics Technology Co., Ltd.</span><span>BlueWMS software and SaaS · Modular architecture built on Odoo</span>"
+msgstr "<span>© 2026 宁波宝蓝物流科技有限公司</span><span>BlueWMS 软件与 SaaS · 基于 Odoo 的模块化架构</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "<span>✓ Five AI customization domains</span><span>✓ First month free</span><span>✓ Base fee + user subscriptions</span>"
+msgstr "<span>✓ 五类 AI 自然语言定制</span><span>✓ 首月免费试用</span><span>✓ 基础费＋用户订阅</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "<strong id=\"price\">125</strong><span class=\"o_blue_site_price_period\">/ <b data-blue-period-label=\"true\">month</b></span>"
+msgstr "<strong id=\"price\">125</strong><span class=\"o_blue_site_price_period\">/ <b data-blue-period-label=\"true\">月</b></span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "<strong>One item. One traceable journey.</strong>"
+msgstr "<strong>一件货物，一条清晰轨迹。</strong>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "A foundation for your warehouse.<br/><em>Room for your whole team.</em>"
+msgstr "标准化的仓储底座，<br/><em>让整个团队轻松加入。</em>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.footer
+msgid "A more organized warehouse.<br/>Simpler logistics."
+msgstr "让仓储更有序，<br/>让物流更简单。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "A separate database and access point for your business."
+msgstr "企业专属数据库与访问入口。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "A standard software foundation, with business rules that fit you. Published rules run in your instance. Our professional team handles new data models, complex interfaces and project integrations."
+msgstr "标准化的是软件底座，差异化的是业务规则。已发布规则在实例中执行；新增业务模型、复杂界面及项目连接，由专业团队进一步开发与适配。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "A standard warehouse foundation, with AI-assisted customization for the way you work."
+msgstr "以标准化仓储软件为底座，用 AI 定制贴近实际业务的规则。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "AI connections, ERP interfaces and device protocols are configured and validated for your project."
+msgstr "AI 连接、ERP 接口与设备协议，需按实际项目配置并验证。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "AI helps customize rules in five supported domains. New data models, complex interfaces and project connections are handled through professional development and integration."
+msgstr "AI 支持五类业务规则定制。新增业务模型、复杂界面及项目连接，由专业团队进一步开发与适配。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "AI natural-language customization"
+msgstr "AI 自然语言定制"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.header
+msgid "AI-powered customizable SaaS"
+msgstr "AI 驱动的可定制 SaaS"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.footer
+msgid "About BlueWMS"
+msgstr "关于宝蓝"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blog_navigation
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "About software. About warehouses."
+msgstr "关于软件，也关于仓库。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.footer
+msgid "Account login ↗"
+msgstr "账户登录 ↗"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Accurate inventory.<br/>Reliable operations."
+msgstr "从库存的准确，<br/>走向作业的确定。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Add a user"
+msgstr "增加用户"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Align products, locations, documents and quantities on a consistent business foundation."
+msgstr "让商品、位置、单据与数量形成一致的业务基础。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "All articles <span>→</span>"
+msgstr "全部文章 <span>→</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blog_navigation
+msgid "All blogs"
+msgstr "全部博客"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.header
+msgid "All products <span aria-hidden=\"true\">↗</span>"
+msgstr "全部产品 <span aria-hidden=\"true\">↗</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Annual billing costs the equivalent of 10 monthly payments: USD 1,000 base fee + USD 250 per user, or CNY 6,000 + CNY 1,500 per user."
+msgstr "年付相当于支付 10 个月：基础费 USD 1,000＋每用户 USD 250；人民币为基础费 6,000 元＋每用户 1,500 元。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Annually <small>Pay for 10 months</small>"
+msgstr "年付 <small>按 10 个月折算</small>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Are ERP, equipment and AI connections ready immediately?"
+msgstr "ERP、设备和 AI 是否开通即用？"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Arrange moves, waits and confirmations into workflow steps that connect business documents to equipment tasks."
+msgstr "将搬运、等待与结果确认组织为作业步骤，衔接业务单据与设备任务。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "Barcode rules"
+msgstr "条码规则"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Base fee + user subscriptions"
+msgstr "基础费＋用户订阅"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Batch, package and complete QR tracking"
+msgstr "批次、包裹与完整二维码追踪"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Before you start,<br/>a few useful answers."
+msgstr "开始之前，<br/>你可能想了解。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Billing period"
+msgstr "计费周期"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.footer
+msgid "Blog and product updates"
+msgstr "博客与产品动态"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Blue DTS connects layouts, AGVs and workflows through 3D warehouse simulation and digital twins.<br/>Link WCS tasks with AGV movements and warehouse workflows. Simulate the plan before bringing it on site."
+msgstr "Blue DTS 面向仓库三维仿真与数字孪生，连接布局、AGV 与作业流程。<br/>联动 WCS 模拟 AGV 运行与整仓流程，让方案先模拟，再走向现场。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "BlueWMS 30-module plan"
+msgstr "BlueWMS 30 模块套餐"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "BlueWMS SaaS combines a standard warehouse foundation with our own AI customization modules.<br/>Subscribe with a base fee plus user licenses. Adapt rules in natural language to fit industrial operations."
+msgstr "BlueWMS SaaS 将标准化仓储底座与自研 AI 定制能力结合。<br/>按用户订阅，用自然语言适配业务规则，让云端软件更贴近工业现场。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.footer
+msgid "BlueWMS SaaS · AI customization"
+msgstr "BlueWMS SaaS · AI 定制"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "BlueWMS SaaS<span>Shared software platform</span>"
+msgstr "BlueWMS SaaS<span>统一软件平台</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.header
+msgid "BlueWMS home"
+msgstr "BlueWMS 首页"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "BlueWMS manages inventory and business tasks. WCS Link connects automation execution, while on-site dispatch systems handle vehicle instructions and traffic coordination. Clear responsibilities also provide shared task semantics for Blue DTS simulation."
+msgstr "BlueWMS 管理库存与业务任务，WCS Link 衔接自动化执行，现场调度系统负责车辆指令与交通协调。让各层职责清楚，也为 Blue DTS 的仿真联动建立共同的任务语义。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "BlueWMS+ continues its mission of connecting equipment suppliers and integration partners,<br/>combining standard product capabilities with project customization and deployment support.<br/>Every delivery becomes a foundation for the next partnership."
+msgstr "延续 BlueWMS+ 连接设备供应商与集成伙伴的理念，<br/>将标准产品能力、项目定制与现场部署支持组合起来。<br/>每一次交付，也成为下一次合作的积累。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "BlueWMS+ serves automation integrators, equipment suppliers and solution partners.<br/>We provide custom warehouse software, integration and on-site deployment support, so partners can focus on their customers and projects."
+msgstr "BlueWMS+ 面向自动化集成商、设备供应商与解决方案伙伴。<br/>提供仓储软件定制开发、系统对接与现场部署支持，让伙伴更专注客户与项目。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.products
+msgid "BlueWMS+ supports partner development and deployment, while BlueWMS SaaS accommodates business differences on a standard platform. Five AI customization domains help both turn expertise into reusable rules."
+msgstr "BlueWMS+ 为伙伴项目提供定制开发与部署支持，BlueWMS SaaS 让标准软件承载可配置的业务差异。二者以五类 AI 自然语言定制能力，帮助专业经验更快沉淀为可复用规则。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.footer
+msgid "BlueWMS+ · Partner solutions"
+msgstr "BlueWMS+ · 伙伴定制"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Bridge barcode operations with WCS"
+msgstr "通过桥接模块连接 WCS 作业"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Build digital scenes around racks, floor locations, workstations and equipment. Simulate AGV routes and workflows to inform cycle times, fleet configuration and scenario comparisons."
+msgstr "围绕真实仓库的货架、地面库位、工位与设备建立数字场景，模拟 AGV 搬运路线与作业流程，逐步为节拍、车队配置和方案比较提供依据。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Build reusable solutions"
+msgstr "沉淀场景版本"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Build simulation around real operations."
+msgstr "一起定义更贴近现场的仿真。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Build your subscription"
+msgstr "选择你的订阅"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Business systems and equipment,<br/>working from the same operational information."
+msgstr "业务系统与设备，<br/>围绕同一份作业信息协同。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Business understands the warehouse.<br/>Execution understands the equipment."
+msgstr "业务懂仓库，<br/>执行懂设备。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Buy now <span>↗</span>"
+msgstr "立即购买 <span>↗</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Can AI customize every part of the system?"
+msgstr "AI 是否可以定制所有功能？"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Can I move gradually from a manual to an automated warehouse?"
+msgstr "可以从人工仓逐步走向自动化吗？"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Choose a SaaS plan <span aria-hidden=\"true\">↗</span>"
+msgstr "选择 SaaS 套餐 <span aria-hidden=\"true\">↗</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.header
+msgid "Choose a plan <span aria-hidden=\"true\">↗</span>"
+msgstr "立即选购 <span aria-hidden=\"true\">↗</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.cta
+msgid "Choose a plan and get started <span aria-hidden=\"true\">↗</span>"
+msgstr "查看套餐，开始使用 <span aria-hidden=\"true\">↗</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Choose a plan, verify your email and open your workspace.<br/>A standard foundation and natural-language customization let you focus on warehouse operations."
+msgstr "选好套餐，验证邮箱，开通专属工作空间。<br/>用标准化底座与 AI 自然语言定制，把时间留给真正的仓储业务。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Choose a subscription"
+msgstr "选择订阅"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Choose monthly or annual billing for your team. Start with a trial and plan around your business."
+msgstr "按使用人数和周期选择月付或年付。先体验，再规划适合业务的使用方式。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Choose your package, users and billing period on the pricing page. Verify your email to open the workspace. Your selected subscription terms apply after the trial."
+msgstr "在价格页选择套餐、用户数和周期，点击首月免费，完成邮箱验证后开通工作空间。免费期结束后按所选周期计费。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Choose your plan and users"
+msgstr "选择套餐与用户数"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Choose your plan ↗"
+msgstr "立即选择套餐 ↗"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Clear inventory.<br/>Confident operations."
+msgstr "库存清楚，<br/>作业才有把握。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Clear pricing.<br/>A flexible start."
+msgstr "价格清楚，<br/>灵活开始。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Close the feedback loop"
+msgstr "形成执行反馈"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Combine modular products and AI customization with custom development and on-site deployment support."
+msgstr "从定制开发到现场部署支持，以模块化产品和 AI 定制能力共同服务实际场景。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Combine modules for manual and automated warehouses.<br/>From one document or package to an equipment task,<br/>keep information and operations moving together."
+msgstr "从人工仓到自动化仓，按业务组合模块。<br/>从一张单据、一件包裹，到一次设备任务，<br/>让信息和作业保持同一步调。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Complex warehouse workflows,<br/>connected in one place."
+msgstr "仓库里的复杂流程，<br/>在这里连成一条线。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Concept illustration of Blue DTS warehouse and AGV simulation"
+msgstr "Blue DTS 仓库布局与 AGV 联动仿真概念示意"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Configure and use"
+msgstr "配置与使用"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Configure rules, adapt ERP, PDA and equipment interfaces, and build the functionality your project needs."
+msgstr "配置业务规则，适配 ERP、PDA 与设备接口，扩展项目所需功能。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Configure versioned HTTP / JSON request, response and callback transformations by equipment category."
+msgstr "通过类别级 HTTP / JSON 协议配置请求、响应与回调转换，保留固定版本。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Configure your warehouse"
+msgstr "开始配置你的仓库"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Confirm your users and monthly or annual billing period."
+msgstr "确认用户数量与月付、年付周期。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Connect BlueWMS business tasks, WCS execution events and vehicle states in one scene for live views, historical replay and scenario simulation."
+msgstr "将 BlueWMS 业务任务、WCS 执行事件与车辆状态关联到同一场景，为实况展示、历史回放及方案仿真提供一致的空间基础。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.product_cards
+msgid "Connect WMS to warehouse automation through task orchestration, equipment communication and execution feedback."
+msgstr "连接 WMS 与现场自动化设备，以任务编排、设备通信与执行反馈衔接仓库作业。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.header
+msgid "Connect business operations to equipment execution"
+msgstr "业务与设备执行连接"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Connect devices, plans and tasks to automation workflows. Track status, delivery queues and callbacks."
+msgstr "以设备、计划和任务连接自动化流程，跟踪任务状态、发送队列与回调。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Connect equipment capabilities to complete warehouse workflows."
+msgstr "把设备能力，接入完整的仓库流程。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Connect every warehouse step"
+msgstr "连接仓库里的每一步"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Connect inventory, barcodes, ERP and automation on a standard software foundation.<br class=\"o_blue_site_desktop_break\"/>Customize rules in natural language and bring flexibility to industrial SaaS."
+msgstr "以标准化软件连接库存、条码、ERP 与自动化设备。<br class=\"o_blue_site_desktop_break\"/>用自然语言定制业务规则，让工业软件也能灵活 SaaS 化。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Connect locations, equipment and vehicle states to understand the physical warehouse in a digital scene."
+msgstr "关联库位、设备和车辆状态，在数字仓库中理解现场。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Connect on-site systems"
+msgstr "连接现场系统"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Connect one scan to products, packages and inventory actions across queries, documents, counting and equipment workflows."
+msgstr "把条码带到查询、作业单据、盘库和设备协同中。从一个扫码事件开始，关联到实际商品、包裹和库存动作。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Connect partners, operations and equipment.<br/>Connect your digital warehouse, too."
+msgstr "连接伙伴、业务与设备，<br/>也连接仓库的数字空间。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.cta
+msgid "Connect your next warehouse."
+msgstr "下一步，让仓库连接起来。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Connected systems.<br/>Equipment on the same operational map."
+msgstr "系统互通，<br/>设备也在同一张图上。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.footer
+msgid "Contact BlueWMS"
+msgstr "联系 BlueWMS"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Contact BlueWMS ↗"
+msgstr "联系 BlueWMS ↗"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Contact the partnership team ↗"
+msgstr "联系合作团队 ↗"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Contact the product team ↗"
+msgstr "联系产品团队 ↗"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Counting and stock protection"
+msgstr "盘库与库存保护"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Currently in testing. Features and interfaces<br/>are confirmed for each project and its test results."
+msgstr "当前为测试版本。具体功能与接口<br/>按项目场景及测试结果确认。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Customizable warehouse software,<br/>starting in the cloud."
+msgstr "可定制的仓储软件，<br/>从云端开始。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.products
+msgid "Customization for the real world.<br/>Knowledge you can reuse."
+msgstr "适合现场的定制，<br/>也可以持续复用。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Customize putaway policies, WCS tasks, ERP mapping, device protocols and barcode rules in natural language. Validate and review drafts before publishing. Talk to the BlueWMS+ team about new complex functionality."
+msgstr "通过自然语言调整上架策略、WCS 任务、ERP 映射、设备协议与条码规则。草稿经试算验证、人工发布后生效；新增复杂功能可与 BlueWMS+ 伙伴定制团队沟通。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Define the software scope around your customer's workflows, equipment and delivery goals."
+msgstr "围绕伙伴客户的仓储流程、设备与交付目标明确软件范围。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Develop and integrate"
+msgstr "定制开发与对接"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Device protocol configuration"
+msgstr "设备协议配置"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "Device protocols"
+msgstr "设备协议"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "Discuss ERP interfaces, WCS orchestration and device protocol compatibility."
+msgstr "沟通 ERP 接口、WCS 编排和设备协议适配范围。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Discuss partnership and project needs ↗"
+msgstr "交流伙伴合作与项目需求 ↗"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Discuss simulation and integration →"
+msgstr "交流仿真与联动需求 →"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Discuss the product →"
+msgstr "预约产品沟通 →"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Discuss your equipment and project ↗"
+msgstr "沟通设备与项目需求 ↗"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "ERP and automation connections"
+msgstr "ERP 与自动化连接"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "ERP interfaces and mapping"
+msgstr "ERP 接口与映射"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "ERP mapping"
+msgstr "ERP 映射"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Each tenant has a separate database and access point for its users, business data and configuration."
+msgstr "每个租户使用独立数据库和访问入口，管理各自的用户、业务数据和软件配置。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Enter your company details and workspace subdomain."
+msgstr "填写企业信息和工作空间子域名。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Equipment models, protocols and integration scope are configured and validated for each project."
+msgstr "具体设备型号、协议与联动范围，按项目配置并验证。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "Every industrial operation is different. Our own BlueWMS AI modules<br/>turn five frequently changing business domains into rules you can describe and validate,<br/>reducing repetitive development on a standardized software foundation."
+msgstr "工业现场各有不同。BlueWMS 自研 AI 定制模块，<br/>将五类高频变化收敛为自然语言可表达、可验证的规则，<br/>减少重复开发，让定制能力融入标准化软件。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.footer
+msgid "Explore"
+msgstr "了解更多"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Explore AI customization →"
+msgstr "了解 AI 自然语言定制 →"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Explore all products →"
+msgstr "了解全部产品 →"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Explore four products <span aria-hidden=\"true\">→</span>"
+msgstr "了解四个产品 <span aria-hidden=\"true\">→</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "Explore our products →"
+msgstr "了解我们的产品 →"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Explore simulation integration →"
+msgstr "了解仿真联动方向 →"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "Explore the 30-module plan, user count, billing periods and provisioning process."
+msgstr "了解 30 模块套餐、用户数、订阅周期及开通流程。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Explore the software →"
+msgstr "查看软件能力 →"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "Explore the software, choose SaaS or discuss ERP and automation integration.<br/>Tell us about your operation and find the right starting point together."
+msgstr "了解软件、选择 SaaS 套餐，或讨论 ERP 与自动化设备连接。<br/>告诉我们实际场景，一起找到合适的起点。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Filter and rank eligible putaway locations using batch, pallet integrity and capacity constraints."
+msgstr "在原生规则基础上筛选与排序候选库位，结合批次、整托与容量等约束。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Five AI customization domains"
+msgstr "五类 AI 自然语言定制"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Fixed quotation ratio: USD 1 = CNY 6.<br/>Your cart and order use the selected currency. Bank transfers are confirmed manually."
+msgstr "固定报价换算：1 美元＝6 人民币。<br/>购物车与订单使用所选币种，银行转账需人工核对到账。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "For your partners.<br/><em>Warehouse software ready for delivery.</em>"
+msgstr "为合作伙伴，<br/><em>定制可交付的仓储软件。</em>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.products
+msgid "Four products, connected to the same warehouse.<br/>Partner delivery, customizable SaaS, automation execution and warehouse simulation."
+msgstr "四个产品方向，连接同一个仓储现场。<br/>面向伙伴的定制交付、可定制的 SaaS、自动化执行与仓库仿真。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "From choosing a plan<br/>to your first warehouse operation."
+msgstr "从选择套餐，<br/>到开始第一笔仓库作业。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "From one AGV<br/>to a coordinated warehouse."
+msgstr "从一台 AGV，<br/>看到整座仓库的协同。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.products
+msgid "From operations to equipment.<br/><em>From physical warehouses to digital spaces.</em>"
+msgstr "从业务到设备，<br/><em>从真实仓库到数字空间。</em>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Help partners with environment setup, system integration and project validation."
+msgstr "配合伙伴完成环境部署、系统联调与项目验证，让软件进入实际流程。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Historical replay"
+msgstr "历史回放"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "How do I start my free month?"
+msgstr "首月免费如何开始？"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "How does annual billing work?"
+msgstr "年付如何计算？"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "How is the monthly price calculated?"
+msgstr "月付价格如何计算？"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.workspace_visual
+msgid "Illustration of warehouse locations, barcode operations and automation"
+msgstr "仓库库位、条码作业与自动化设备连接示意"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.workspace_visual
+msgid "Illustrative BlueWMS product interface"
+msgstr "BlueWMS 产品界面示意"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "Industrial software needs customization.<br/><em>Make customization repeatable.</em>"
+msgstr "工业软件需要定制。<br/><em>让定制，也能标准化。</em>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Integrate business systems and execution workflows for your project."
+msgstr "按项目衔接业务系统与设备执行流程。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Integrate dispatch systems and equipment interfaces for AGVs, conveyors and automated storage projects."
+msgstr "面向 AGV、输送线、立体库等自动化场景，按项目适配调度系统与设备接口。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Inventory and barcode operations"
+msgstr "库存与条码作业"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Inventory and locations"
+msgstr "库存与库位"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Is CNY available at checkout?"
+msgstr "可以用人民币下单和付款吗？"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Keep interfaces, execution tasks and feedback coordinated across system boundaries."
+msgstr "接口、执行任务与回执各司其职，减少系统之间的信息断点。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "Know the product? Choose your plan →"
+msgstr "已经了解产品？直接查看套餐 →"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.footer
+msgid "Let's talk"
+msgstr "与我们聊聊"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Link instructions, equipment status and execution results to support troubleshooting and downstream workflows."
+msgstr "关联指令、设备状态和执行结果，为现场问题定位与后续流程提供依据。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Live 3D views"
+msgstr "三维实况"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.header
+msgid "Log in"
+msgstr "登录"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.header
+msgid "Main navigation"
+msgstr "主导航"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Manage stock by warehouse, location, batch and package. Connect counting, stock protection and putaway rules to daily operations."
+msgstr "围绕仓库、库位、批次和包裹管理库存；让盘库、冻结、上架规则与日常作业连接。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Manage warehouses, locations, batches, packages and owners. Track where inventory is and who owns it."
+msgstr "管理仓库、库位、批次、包裹与货主，追踪库存所在的位置和归属。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Monthly"
+msgstr "月付"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Monthly pricing is USD 100 + USD 25 per user. Annual pricing is USD 1,000 + USD 250 per user. CNY quotations use a fixed USD 1 = CNY 6 ratio."
+msgstr "月付基础费 USD 100＋每用户 USD 25；年付基础费 USD 1,000＋每用户 USD 250。人民币按固定 1 USD＝6 CNY 报价。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.header
+msgid "My workspace"
+msgstr "我的工作台"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "New subscriptions use your selected plan, user count, billing period and currency. Renewal follows the subscription terms. Bank transfers require manual receipt verification."
+msgstr "新订阅按所选套餐、用户数、周期和币种计价。免费期后按订阅条款续费，银行付款需人工核对到账。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "Ningbo Blue Logistics Technology Co., Ltd."
+msgstr "宁波宝蓝物流科技有限公司"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "Ningbo Blue Logistics Technology Co., Ltd.<br/>6 Longxing Road, Yinzhou District, Ningbo, Zhejiang, China"
+msgstr "宁波宝蓝物流科技有限公司<br/>浙江省宁波市鄞州区龙兴路 6 号"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.footer
+msgid "Ningbo, China<br/>6 Longxing Road, Yinzhou District"
+msgstr "中国 · 宁波<br/>鄞州区龙兴路 6 号"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Number of users"
+msgstr "使用人数"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "One base subscription plus a fee for each user. Five AI customization domains, built on a 30-module BlueWMS / MuK package."
+msgstr "基础费＋用户订阅费，30 个 BlueWMS / MuK 模块，结合五类 AI 自然语言定制能力。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "One scene.<br/>See the present, the process and the possibilities."
+msgstr "同一场景，<br/>看现场、看过程、看可能。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Open a separate tenant database and access point for your business."
+msgstr "为你的企业开通独立租户数据库和访问入口。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.header
+msgid "Open navigation"
+msgstr "展开导航"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Open your workspace"
+msgstr "开通工作空间"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Order currency"
+msgstr "订单币种"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Organize equipment tasks"
+msgstr "组织设备任务"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "PDA queries and operation documents"
+msgstr "PDA 条码查询与作业单据"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "PDA queries, receiving, picking and counting give on-site operations and business systems a common language."
+msgstr "PDA 查询、收货、拣选和盘库，让条码成为现场作业与系统之间的共同语言。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.header
+msgid "Partner development and on-site deployment support"
+msgstr "伙伴定制开发与现场部署支持"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Physical counts, packing and validation"
+msgstr "盘库实盘累计、装箱与验证"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Prepare products, locations, rules and project connections."
+msgstr "准备商品、库位、规则与项目连接。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.footer
+msgid "Privacy policy"
+msgstr "隐私政策"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blog_navigation
+msgid "Product updates, real projects and technical insights."
+msgstr "产品动态、真实案例与技术分享。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.footer
+msgid "Products"
+msgstr "产品"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Putaway policies"
+msgstr "上架策略"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Putaway, WCS tasks, ERP mapping, device protocols and barcode rules."
+msgstr "上架策略、WCS 任务、ERP 映射、设备协议与条码规则。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Read the original BlueWMS+ introduction →"
+msgstr "阅读原 BlueWMS+ 产品介绍 →"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Read the original WCS Link introduction →"
+msgstr "阅读原 WCS Link 产品介绍 →"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Receive inbound, outbound and transfer data. Manage field mapping, event delivery and idempotency checks."
+msgstr "接收入库、出库与调拨信息，管理字段映射、事件发送与幂等核对。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Remove a user"
+msgstr "减少用户"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Review task execution using layout versions and WCS events."
+msgstr "结合布局版本与 WCS 事件，回看任务执行过程。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "Rooted in warehouse operations.<br/>Building software that keeps evolving."
+msgstr "扎根仓储现场，<br/>构建持续演进的软件。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.footer
+msgid "SaaS plans and pricing"
+msgstr "SaaS 套餐与价格"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Scan on site.<br/>Keep the system in step."
+msgstr "现场扫描，<br/>系统跟上。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Scan → Identify → Check → Execute"
+msgstr "扫描 → 识别 → 核对 → 执行"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Scenario simulation"
+msgstr "方案仿真"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.products
+msgid "See how AI supports customization →"
+msgstr "了解 AI 如何支持定制 →"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "See how SaaS works <span>→</span>"
+msgstr "了解 SaaS 如何运行 <span>→</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "See your warehouse's next move<br/><em>in a digital space first.</em>"
+msgstr "让仓库的下一步，<br/><em>先在数字空间里发生。</em>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Set up locations, products and rules, then connect the systems and equipment you need."
+msgstr "建立库位、商品与作业规则，再连接所需系统和设备。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "Share your locations, products, documents and barcode workflows."
+msgstr "介绍你的库位、商品、单据和条码作业需求。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Simulate AGV movements and warehouse workflows to discuss and validate project scenarios."
+msgstr "模拟 AGV 运行和整仓流程，为方案讨论与验证提供依据。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "Software and subscription inquiries"
+msgstr "软件与套餐咨询"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Software capabilities that grow with your partners' projects."
+msgstr "为伙伴的项目，提供持续演进的软件能力。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Software managed together.<br/>Your business managed separately."
+msgstr "软件统一维护，<br/>业务独立管理。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Standard SaaS.<br/><em>Customized for your warehouse.</em>"
+msgstr "标准 SaaS，<br/><em>也能为你的仓库而定制。</em>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.cta
+msgid "Start with BlueWMS SaaS and build the warehouse workflows your business needs."
+msgstr "从一套 BlueWMS SaaS 套餐开始，逐步构建适合你的仓储流程。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Start with a scan.<br/>Connect the action to the document."
+msgstr "从扫描开始，<br/>让动作落到单据。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Start with inventory, barcodes and workflows, then connect ERP, WCS and automation as your business evolves. Confirm the integration scope for each project."
+msgstr "可以先建立库存、条码和作业流程，再根据业务场景连接 ERP、WCS 和自动化设备。适配范围需按项目确认。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "Start with your warehouse.<br/><em>Begin a conversation.</em>"
+msgstr "从你的仓库需求，<br/><em>开始一次对话。</em>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Start your free month"
+msgstr "首月免费，先体验"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Stock, locations, counting, receiving and warehouse workflows."
+msgstr "库存、库位、盘库、收货及仓库作业。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Support on-site deployment"
+msgstr "支持现场部署"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "System and equipment integration"
+msgstr "系统与设备连接"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "Talk about the product.<br/>Talk about your operation."
+msgstr "聊产品，<br/>也聊你的现场。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Talk to BlueWMS →"
+msgstr "联系 BlueWMS →"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "The plan includes the software modules. ERP, equipment and AI service connections must be configured and validated for the project."
+msgstr "套餐包含对应软件模块。ERP、设备协议与 AI 服务的连接信息，需要按实际项目配置并验证。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "The platform manages software versions, provisioning and backup capabilities. Your workspace manages products, locations, operations and rules."
+msgstr "平台管理软件版本、租户开通和备份能力。你的工作空间管理商品、库位、作业与规则，让两件事各自清晰。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "The platform provisions a tenant from the prepared package template."
+msgstr "平台从已准备的套餐模板部署租户。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.product_cards
+msgid "Three-dimensional warehouse simulation and digital twins, linking WCS tasks with AGV movements and end-to-end workflows."
+msgstr "面向仓库三维仿真与数字孪生，联动 WCS，模拟 AGV 运行与整仓作业流程。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Turn business instructions<br/><em>into coordinated actions.</em>"
+msgstr "让业务指令，<br/><em>连接现场每一次动作。</em>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Turn reusable rules and modules into scenario-specific solutions for future partner projects."
+msgstr "将适合复用的规则与模块形成场景方案，为伙伴后续项目积累基础。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "USD 100 base fee + USD 25 per user. One user costs USD 125/month; four users cost USD 200/month. In CNY: a base fee of 600 plus 150 per user, so one user costs 750/month and four users cost 1,200/month."
+msgstr "月付基础费 USD 100＋每用户 USD 25。1 位用户为 USD 125/月，4 位用户为 USD 200/月。人民币为基础费 600 元＋每用户 150 元，1 位用户 750 元/月，4 位用户 1,200 元/月。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Understand the scenario"
+msgstr "共同梳理场景"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Use ERP interfaces, WCS tasks and device protocols to track instructions, status and results across systems and equipment."
+msgstr "以 ERP 接口、WCS 任务和设备协议连接业务系统与现场设备，追踪指令、状态与结果。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.product_cards
+msgid "Use a standard warehouse platform in the cloud. Customize business rules in natural language, so SaaS can adapt to your warehouse."
+msgstr "在云端使用标准化仓储软件，用自然语言定制业务规则，让 SaaS 也能适应仓库的不同。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "Use count documents, stock snapshots, physical counts and discrepancy handling alongside stock freezes, inbound restrictions and nonnegative stock rules."
+msgstr "盘库单、账存快照、实盘确认和差异处理，结合冻结、禁止入库与非负库存规则。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Verify your email"
+msgstr "验证邮箱"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Verify your email and create a workspace"
+msgstr "验证邮箱，创建工作空间"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "Visit the Blue DTS website ↗"
+msgstr "访问 Blue DTS 官网 ↗"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "WCS Link connects WMS business tasks with warehouse automation and equipment.<br/>From task orchestration to feedback, connect instructions, actions and results in one execution flow."
+msgstr "WCS Link 面向仓库自动化执行与设备互联，衔接 WMS 业务任务和现场设备。<br/>从任务编排到状态反馈，让指令、动作与结果形成连贯的作业过程。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "WCS task orchestration"
+msgstr "WCS 任务编排"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "WCS tasks"
+msgstr "WCS 任务"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "Warehouse requirements"
+msgstr "仓库场景沟通"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.header
+msgid "Warehouse simulation and digital twins"
+msgstr "仓库仿真与数字孪生"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.product_cards
+msgid "Warehouse software development, integration and on-site deployment support for automation integrators and solution partners."
+msgstr "面向自动化集成商与解决方案伙伴，提供仓储软件定制开发、系统对接与现场部署支持。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.homepage
+msgid "Warehouse software<br/><em>that adapts to your business.</em>"
+msgstr "让仓储软件，<br/><em>适应你的业务。</em>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "We believe industrial software creates value by understanding the differences between warehouses. Modular architecture and our own AI customization turn expertise into reusable software and make individual requirements easier to deliver."
+msgstr "我们相信，工业软件的价值，来自对每一座仓库差异的理解。通过模块化架构与自研 AI 定制能力，让专业经验沉淀为可复用的软件，让个性化需求获得更轻盈的实现方式。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.contact
+msgid "We focus on warehouse management and automation software. With BlueWMS at the core, we connect operations, equipment and digital spaces for manufacturers, warehouse teams and automation partners."
+msgstr "我们专注仓储管理与自动化物流软件。以 BlueWMS 为核心，连接业务、设备与数字空间，为制造企业、仓储运营团队及自动化集成伙伴提供软件能力。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.blue_dts
+msgid "We welcome partners with real layouts, equipment and workflow needs. The test website uses access rate limits."
+msgstr "欢迎合作伙伴围绕真实仓库布局、设备与作业场景交流联动需求。测试站实行访问限流。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "What can AI customize?"
+msgstr "AI 定制能解决哪些差异？"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "What happens after the free month?"
+msgstr "免费期结束后如何计费？"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "What is the difference between monthly and annual billing?"
+msgstr "月付和年付有什么区别？"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.wcs_link
+msgid "Work with us on equipment interfaces, workflow steps and on-site integration."
+msgstr "面向合作伙伴，一起梳理设备接口、作业步骤与现场联动。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Yes. Select USD or CNY above. We use fixed product quotations at USD 1 = CNY 6, rather than a live exchange rate. The cart and order retain your selected currency."
+msgstr "可以。在上方选择 USD 或 CNY。产品按固定 1 美元＝6 人民币报价，不跟随实时汇率。购物车与订单保留所选币种。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.software
+msgid "You understand your customer.<br/>Together, we bring software to the site."
+msgstr "伙伴理解客户，<br/>我们一起把软件落到现场。"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.pricing
+msgid "Your own tenant workspace"
+msgstr "独立租户工作空间"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "Your own workspace"
+msgstr "独立工作空间"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "“Complete the move, then wait for equipment confirmation.”"
+msgstr "“先完成搬运，再等待设备回执。”"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "“Convert the equipment status into a task result.”"
+msgstr "“将设备返回状态转换为任务结果。”"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "“Identify the product, batch and package in a scan.”"
+msgstr "“从扫码内容识别商品、批次和包裹。”"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "“Keep goods from the same batch in nearby locations.”"
+msgstr "“同批次货物，优先放在相邻库位。”"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.ai_customization
+msgid "“Map the external material number to the system's product code.”"
+msgstr "“把外部物料号对应到系统商品编码。”"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "◈<b>Company A</b><span>Separate database</span>"
+msgstr "◈<b>企业 A</b><span>独立数据库</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "◈<b>Company B</b><span>Separate database</span>"
+msgstr "◈<b>企业 B</b><span>独立数据库</span>"
+
+#. module: bluewms_saas_website
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_website.saas
+msgid "◈<b>Company C</b><span>Separate database</span>"
+msgstr "◈<b>企业 C</b><span>独立数据库</span>"

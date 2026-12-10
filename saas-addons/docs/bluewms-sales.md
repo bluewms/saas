@@ -1,3 +1,9 @@
+# Current pricing update: 2026-12-10
+
+New quotations use a base fee plus user subscriptions, in USD or CNY at fixed 1:6.
+See [catalog and pricing](bluewms-catalog-pricing.md). The record below describes
+the previous 2026-12-09 release; its per-user-only prices are superseded for new orders.
+
 # BlueWMS 套餐上架与 CRM 租户切换
 
 2026-12-09，在 `CLOUD-ALI-BLUE` 的 `saas-staging` 环境，将已验证的 30 模块模板上架为 `BlueWMS 30 模块套餐`，并将原 CRM 测试租户切换为该套餐。

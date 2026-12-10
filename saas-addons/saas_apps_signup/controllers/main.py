@@ -14,6 +14,7 @@ from odoo.addons.auth_quick_master.tools.build_redirection import build_confirma
 from odoo.addons.saas_portal.controllers.portal import CustomerPortal
 
 from ..exceptions import OperatorNotAvailable
+from .pricing import website_pricelist
 
 _logger = logging.getLogger(__name__)
 
@@ -100,14 +101,16 @@ class Main(Controller):
         return request.render('saas_apps_signup.portal_create_build', qcontext)
 
     @route("/saas_apps_signup/make_database_for_trial", auth="public", type="http", website=True, methods=['GET', 'POST'])
-    def make_database_for_trial(self, period=None, max_users_limit=None, database_name=None, installing_modules=None, saas_template_id=None, **kw):
+    def make_database_for_trial(self, period=None, max_users_limit=None, database_name=None, installing_modules=None, saas_template_id=None, pricelist_id=None, **kw):
         try:
             max_users_limit = int(max_users_limit)
         except (ValueError, TypeError):
             raise werkzeug.exceptions.BadRequest('Invalid user limit')
         if max_users_limit < 1 or period not in ('month', 'year') or (saas_template_id and installing_modules):
             raise werkzeug.exceptions.BadRequest('Invalid trial selection')
+        selected_pricelist = website_pricelist(pricelist_id)
         params = {
+            'pricelist_id': selected_pricelist.id,
             'max_users_limit': max_users_limit, 'period': period,
             'installing_modules': installing_modules or '', 'saas_template_id': saas_template_id or '',
         }
@@ -131,6 +134,7 @@ class Main(Controller):
             build, max_users_limit, period,
             installing_modules=(installing_modules or '').split(','),
             saas_template_id=saas_template_id,
+            pricelist_id=selected_pricelist.id,
         )
         return request.redirect('/my/build/{}'.format(build.id))
 

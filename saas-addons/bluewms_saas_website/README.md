@@ -1,21 +1,20 @@
 # BlueWMS SaaS Website
 
-Native Odoo 20 website for BlueWMS software and SaaS subscriptions. Install on the
-SaaS master database only; it depends on the existing pricing/signup flow and the
-native blog application.
+Native Odoo 20 product and SaaS website, installed on the SaaS master only.
+The product family comprises BlueWMS+ partner development/deployment support,
+BlueWMS SaaS, WCS Link and Blue DTS. Five AI natural-language customization domains
+are explained on both the partner and SaaS pages. A company introduction appears
+on the contact page.
 
-The install hook binds the first company website's home/contact pages, adds the
-software/SaaS pages, sets Chinese as the default language, updates official company
-contact details, and replaces its navigation with six product-focused links.
-Existing website pages remain available in the database. The existing uploaded
-logo, subscriptions, products, payment providers and tenant databases are reused.
+English source templates and native Chinese translations support both languages.
+A keyboard/touch-accessible product submenu and language switch work on desktop
+and mobile. Product/menu/page updates are applied by the versioned migration.
+The layout retains native Odoo frontend hooks and the existing uploaded logo.
 
-The layout inherits `website.layout`, after theme customizations, and retains the
-native body classes and frontend navigation hooks. The pricing layout keeps the
-SaaS calculator's IDs, data attributes and checkout/signup handlers. Its small JS
-extension controls the mobile menu and defaults to the sole package/monthly plan.
-The warehouse and AI visuals are explicitly labeled illustrations, not live data.
+Pricing reuses native SaaS calculators, pricelists, checkout and signup handlers.
+USD/CNY quotations are configured explicitly by the administrator script, not by
+installing this marketing addon. Historical English blog overviews are a separate
+migration; article exports, credentials and private content are not in Git.
 
-Historical articles are migrated separately with `scripts/import-legacy-blogs.py`;
-content and exports are not shipped inside this addon or committed to Git.
-See `docs/bluewms-website.md` for migration, verification and rollback instructions.
+See `docs/bluewms-catalog-pricing.md` for billing, migration, testing and rollback,
+and `docs/bluewms-website.md` for the first website release and archive import.

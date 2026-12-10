@@ -100,6 +100,8 @@ class SaasAppsCart(WebsiteSale):
             product_ids = {int(value) for value in kw.get('product_ids', [])}
         except (TypeError, ValueError):
             raise ValidationError(request.env._('Choose a valid user quantity and product selection.'))
+        if not product_ids:
+            raise ValidationError(request.env._('Choose apps or one SaaS package.'))
         if not 1 <= user_cnt <= 2147483647:
             raise ValidationError(request.env._('The user quantity must be a positive whole number.'))
         apps = request.env['saas.app'].sudo().search([('allow_to_sell', '=', True)])

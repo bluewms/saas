@@ -33,7 +33,7 @@ class Contract(models.Model):
         return records
 
     @api.model
-    def _create_saas_contract_for_trial(self, build, max_users_limit, subscription_period, installing_modules=None, saas_template_id=None):
+    def _create_saas_contract_for_trial(self, build, max_users_limit, subscription_period, installing_modules=None, saas_template_id=None, pricelist_id=None):
         build.ensure_one()
         build.check_access('read')
         build.lock_for_update(allow_referencing=True)
@@ -61,6 +61,17 @@ class Contract(models.Model):
         if not template.operator_ids.filtered(lambda row: row.state == 'done' and row.operator_id == build.operator_id):
             raise OperatorNotAvailable(self.env._('No ready deployment is available on the selected operator.'))
         partner = build.admin_user.partner_id
+        if pricelist_id:
+            try:
+                pricelist = self.env['product.pricelist'].browse(int(pricelist_id)).exists()
+            except (ValueError, TypeError):
+                raise ValidationError(self.env._('Choose an available price list.'))
+            if not pricelist or not pricelist.active or (
+                pricelist.company_id and pricelist.company_id != self.env.company
+            ):
+                raise ValidationError(self.env._('Choose an available price list.'))
+        else:
+            pricelist = partner.property_product_pricelist
         contract_lines = []
         contract_vals = {}
         subscription_period_suffix = ""
@@ -78,6 +89,8 @@ class Contract(models.Model):
             "name": "{}'s SaaS Contract".format(partner.name),
             "build_id": build.id,
             "partner_id": partner.id,
+            "pricelist_id": pricelist.id,
+            "currency_id": pricelist.currency_id.id,
             "line_recurrence": False,
             "trial_expiration_date": expiration_date,
             "date_start": fields.Date.to_date(expiration_date),
@@ -88,7 +101,7 @@ class Contract(models.Model):
         contract_lines += product_users.mapped(lambda p: {
             "name": p.name,
             "product_id": p.id,
-            "price_unit": p.lst_price,
+            "price_unit": pricelist._get_product_price(p, max_users_limit),
             "quantity": max_users_limit,
         })
 
@@ -98,7 +111,7 @@ class Contract(models.Model):
                                   .mapped(lambda p: {
                                       "name": p.name,
                                       "product_id": p.id,
-                                      "price_unit": p.lst_price,
+                                      "price_unit": pricelist._get_product_price(p, 1),
                                       "quantity": 1,
                                   })
 
@@ -110,7 +123,7 @@ class Contract(models.Model):
                                   .mapped(lambda p: {
                                       "name": p.name,
                                       "product_id": p.id,
-                                      "price_unit": p.lst_price,
+                                      "price_unit": pricelist._get_product_price(p, 1),
                                       "quantity": 1,
                                   })
 
