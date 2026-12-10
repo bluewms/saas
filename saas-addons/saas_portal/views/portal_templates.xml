@@ -3,11 +3,19 @@
 
     <template id="portal_my_home" name="Show Builds" customize_show="True" inherit_id="portal.portal_my_home" priority="40">
         <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
-            <t t-call="portal.portal_docs_entry">
-                <t t-set="title">Builds</t>
-                <t t-set="url" t-value="'/my/builds'"/>
-                <t t-set="placeholder_count" t-value="'build_count'"/>
-            </t>
+            <t t-call="portal.portal_docs_entry" title.translate="Workspaces" url="'/my/builds'" placeholder_count="'build_count'"/>
+        </xpath>
+    </template>
+
+    <template id="portal_breadcrumbs" name="Workspace breadcrumbs" inherit_id="portal.portal_breadcrumbs">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'build'" t-attf-class="breadcrumb-item #{'active' if not build else ''}">
+                <a t-if="build" href="/my/builds">Workspaces</a>
+                <t t-else="">Workspaces</t>
+            </li>
+            <li t-if="page_name == 'build' and build" class="breadcrumb-item active" aria-current="page">
+                <span t-field="build.name"/>
+            </li>
         </xpath>
     </template>
 
@@ -36,24 +44,19 @@
     </template>
 
     <template id="portal_my_builds" name="My Builds">
-        <t t-call="portal.portal_layout">
-            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+        <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
 
-            <t t-call="portal.portal_searchbar">
-                <t t-set="title">Builds</t>
-            </t>
+            <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True" title.translate="Workspaces"/>
             <t t-if="not builds">
                 <div class="alert alert-warning mt8" role="alert">
-                    There are no builds
+                    You do not have any workspaces yet.
                 </div>
             </t>
             <t t-call="saas_portal.portal_table_builds" />
             <t t-if="temporary_builds">
                 <br />
-                <h3>Temporary builds</h3>
-                <t t-call="saas_portal.portal_table_builds">
-                    <t t-set="builds" t-value="temporary_builds" />
-                </t>
+                <h3>Temporary workspaces</h3>
+                <t t-call="saas_portal.portal_table_builds" builds="temporary_builds"/>
             </t>
         </t>
     </template>
@@ -63,7 +66,7 @@
             <div class="card my-4">
                 <div class="card-header">
                     <h5 class="mb-0">
-                        <small class="text-muted">Build - </small><span t-field="build.name"/>
+                        <small class="text-muted">Workspace - </small><span t-field="build.name"/>
                         <span t-if="build.state == 'draft'">(Draft)</span>
                         <span class="float-right">
                             <t t-if="build.is_temporary">

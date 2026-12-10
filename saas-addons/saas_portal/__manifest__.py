@@ -1,7 +1,7 @@
 {
     "name": "SaaS: Portal",
     "summary": "Allows to customers see their Builds at Portal",
-    "version": "20.0.1.0.3",
+    "version": "20.0.1.0.4",
     "application": False,
     "author": "IT-Projects LLC, Eugene Molotov",
     "support": "it@it-projects.info",
@@ -9,6 +9,7 @@
     "depends": [
         "saas",
         "portal",
+        "website",
         "saas_domain_names",
         "saas_expiration",
         "saas_limit_max_users",

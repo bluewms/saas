@@ -1,20 +1,10 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* saas_portal
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0-20260926\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 03:59+0000\n"
-"PO-Revision-Date: 2026-11-18 03:59+0000\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: SaaS Portal 20.0\n"
 "Language: zh_CN\n"
-"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: saas_portal
 #: model_terms:ir.ui.view,arch_db:saas_portal.portal_table_builds
@@ -25,50 +15,6 @@ msgstr "(管理员："
 #: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_build
 msgid "(Draft)"
 msgstr "(草稿)"
-
-#. module: saas_portal
-#: model:ir.module.module,description:base.module_saas_portal
-msgid ""
-".. image:: https://img.shields.io/badge/license-AGPL--3-blue.png\n"
-"   :target: https://www.gnu.org/licenses/agpl\n"
-"   :alt: License: AGPL-3\n"
-"\n"
-"==============\n"
-" SaaS: Portal\n"
-"==============\n"
-"\n"
-"Allows to customers see their Builds at Portal.\n"
-"\n"
-"Credits\n"
-"=======\n"
-"\n"
-"Contributors\n"
-"------------\n"
-"\n"
-"* `Eugene Molotov <https://github.com/em230418>`__:\n"
-"\n"
-"Sponsors\n"
-"--------\n"
-"\n"
-"* `IT-Projects LLC <https://it-projects.info>`__\n"
-"\n"
-"Maintainers\n"
-"-----------\n"
-"\n"
-"* `IT-Projects LLC <https://it-projects.info>`__\n"
-"\n"
-"Further information\n"
-"===================\n"
-"\n"
-"Known bugs\n"
-"----------\n"
-"\n"
-"* ``number_of_queue_jobs_to_be_done`` field always shows zero\n"
-"\n"
-"Usage instructions: `<doc/index.rst>`_\n"
-"\n"
-"Changelog: `<doc/changelog.rst>`_\n"
-msgstr ""
 
 #. module: saas_portal
 #: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_build
@@ -87,6 +33,111 @@ msgstr "<b>待处理任务</b>"
 
 #. module: saas_portal
 #: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_build
+msgid "<small class=\"text-muted\">Workspace - </small>"
+msgstr "<small class=\"text-muted\">工作空间 - </small>"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_build
+msgid "Approved"
+msgstr "已批准"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.ignore_is_approved_dialog
+msgid ""
+"Build owner has not approved this build. Are you sure, you want to set it as"
+" main?"
+msgstr "所有者尚未确认此工作空间，确定将其设置为正式工作空间？"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.domain_change_notice_dialog
+msgid "Cancel"
+msgstr "取消"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.domain_change_notice_dialog
+msgid "Domain of origin build will be assigned to this build"
+msgstr "原工作空间的域名将分配至此工作空间"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.approve_build_result
+msgid "Go back to build"
+msgstr "返回工作空间"
+
+#. module: saas_portal
+#. odoo-python
+#: code:addons/saas_portal/controllers/portal.py:0
+msgid "Name"
+msgstr "名称"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.ignore_is_approved_dialog
+msgid "No"
+msgstr "否"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.portal_table_builds
+msgid "None"
+msgstr "无"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.domain_change_notice_dialog
+msgid "Ok"
+msgstr "确定"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_build
+#: model_terms:ir.ui.view,arch_db:saas_portal.portal_table_builds
+msgid "Open workspace"
+msgstr "进入工作空间"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.saas_db_form_view
+msgid "Set as main"
+msgstr "设为正式工作空间"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_builds
+msgid "Temporary workspaces"
+msgstr "临时工作空间"
+
+#. module: saas_portal
+#. odoo-python
+#: code:addons/saas_portal/controllers/portal.py:0
+msgid "The tenant database does not exist."
+msgstr "租户数据库不存在。"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.approve_build_result
+msgid ""
+"This build is marked as approved successfully. Please wait for some time, "
+"until admin sets this build as main."
+msgstr "此工作空间已确认，请等待管理员将其设置为正式工作空间。"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.portal_breadcrumbs
+#: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_builds
+#: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_home
+msgid "Workspaces"
+msgstr "工作空间"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.ignore_is_approved_dialog
+msgid "Yes"
+msgstr "是"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_builds
+msgid "You do not have any workspaces yet."
+msgstr "您还没有工作空间。"
+
+#. module: saas_portal
+#. odoo-python
+#: code:addons/saas_portal/controllers/portal.py:0
+msgid "You do not own this tenant database."
+msgstr "您不是此租户数据库的所有者。"
+
+#. module: saas_portal
+#: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_build
 msgid "<small class=\"text-muted\">Build - </small>"
 msgstr "<small class=\"text-muted\">构建 - </small>"
 
@@ -101,11 +152,6 @@ msgid "Allows to customers see their Builds at Portal"
 msgstr "允许客户在其门户中查看他们的构建"
 
 #. module: saas_portal
-#: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_build
-msgid "Approved"
-msgstr "已批准"
-
-#. module: saas_portal
 #: model:ir.model,name:saas_portal.model_saas_db
 msgid "Build"
 msgstr "构建"
@@ -116,22 +162,10 @@ msgid "Build backup"
 msgstr "构建备份"
 
 #. module: saas_portal
-#: model_terms:ir.ui.view,arch_db:saas_portal.ignore_is_approved_dialog
-msgid ""
-"Build owner has not approved this build. Are you sure, you want to set it as"
-" main?"
-msgstr "构建所有者尚未批准此构建。确定要将其设为主构建吗？"
-
-#. module: saas_portal
 #: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_builds
 #: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_home
 msgid "Builds"
 msgstr "构建"
-
-#. module: saas_portal
-#: model_terms:ir.ui.view,arch_db:saas_portal.domain_change_notice_dialog
-msgid "Cancel"
-msgstr "取消"
 
 #. module: saas_portal
 #. odoo-python
@@ -149,16 +183,6 @@ msgstr "客户门户 URL"
 #: model:ir.model.fields,field_description:saas_portal.field_saas_db_backup__display_name
 msgid "Display Name"
 msgstr "显示名称"
-
-#. module: saas_portal
-#: model_terms:ir.ui.view,arch_db:saas_portal.domain_change_notice_dialog
-msgid "Domain of origin build will be assigned to this build"
-msgstr "源构建的域名将分配给此构建"
-
-#. module: saas_portal
-#: model_terms:ir.ui.view,arch_db:saas_portal.approve_build_result
-msgid "Go back to build"
-msgstr "返回构建"
 
 #. module: saas_portal
 #: model:ir.model.fields,field_description:saas_portal.field_saas_db__id
@@ -183,30 +207,9 @@ msgid "Link"
 msgstr "链接"
 
 #. module: saas_portal
-#. odoo-python
-#: code:addons/saas_portal/controllers/portal.py:0
-msgid "Name"
-msgstr "名称"
-
-#. module: saas_portal
-#: model_terms:ir.ui.view,arch_db:saas_portal.ignore_is_approved_dialog
-msgid "No"
-msgstr "否"
-
-#. module: saas_portal
-#: model_terms:ir.ui.view,arch_db:saas_portal.portal_table_builds
-msgid "None"
-msgstr "无"
-
-#. module: saas_portal
 #: model:ir.model.fields,field_description:saas_portal.field_saas_db__number_of_queue_jobs_to_be_done
 msgid "Number Of Queue Jobs To Be Done"
 msgstr "待完成的队列任务数量"
-
-#. module: saas_portal
-#: model_terms:ir.ui.view,arch_db:saas_portal.domain_change_notice_dialog
-msgid "Ok"
-msgstr "确定"
 
 #. module: saas_portal
 #: model:ir.model.fields,field_description:saas_portal.field_saas_db__access_url
@@ -230,20 +233,9 @@ msgid "Security Token"
 msgstr "安全令牌"
 
 #. module: saas_portal
-#: model_terms:ir.ui.view,arch_db:saas_portal.saas_db_form_view
-msgid "Set as main"
-msgstr "设为主域名"
-
-#. module: saas_portal
 #: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_builds
 msgid "Temporary builds"
 msgstr "临时构建"
-
-#. module: saas_portal
-#. odoo-python
-#: code:addons/saas_portal/controllers/portal.py:0
-msgid "The tenant database does not exist."
-msgstr "租户数据库不存在。"
 
 #. module: saas_portal
 #: model_terms:ir.ui.view,arch_db:saas_portal.portal_my_builds
@@ -251,25 +243,7 @@ msgid "There are no builds"
 msgstr "没有构建"
 
 #. module: saas_portal
-#: model_terms:ir.ui.view,arch_db:saas_portal.approve_build_result
-msgid ""
-"This build is marked as approved successfully. Please wait for some time, "
-"until admin sets this build as main."
-msgstr "此构建已成功标记为已批准。请稍候，等待管理员将其设为主构建。"
-
-#. module: saas_portal
 #. odoo-python
 #: code:addons/saas_portal/models/saas_db.py:0
 msgid "This build is not marked as temporary"
 msgstr "此构建未标记为临时"
-
-#. module: saas_portal
-#: model_terms:ir.ui.view,arch_db:saas_portal.ignore_is_approved_dialog
-msgid "Yes"
-msgstr "是"
-
-#. module: saas_portal
-#. odoo-python
-#: code:addons/saas_portal/controllers/portal.py:0
-msgid "You do not own this tenant database."
-msgstr "您并不拥有此租户数据库。"
