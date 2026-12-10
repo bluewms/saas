@@ -89,3 +89,28 @@ and annual calculations, cart currency/amounts and signup pricelist persistence.
 currency, annual rules, unavailable pricelists, mandatory base/matching periods,
 and paid-invoice contract currency/idempotence with simulated callbacks only in
 rolled-back tests. No release check sends signup mail or a real payment.
+
+## Production verification: 2026-12-10
+
+Runtime source: `9ac613a1e646b14d3d3525f764f1d0e245448da4`; previous runtime:
+`e531f8d111e28095098b2962e58abd24aa988581`. A verified paired database/filestore
+backup is retained in `/srv/bluewms-saas/product-catalog-20261210/production-release/`.
+Chinese and English product sites are live at the root and `/en` respectively.
+
+All 36 public desktop/mobile/language page checks passed. Both languages passed
+USD/CNY monthly/annual calculations, CNY cart totals, signup pricelist persistence,
+and language switching without resetting currency/user count. Saved CNY draft
+orders show a total of 1,200 for four users. Native payment-provider discovery
+returns bank provider 23 and an available payment method in both USD and CNY;
+no transaction was created for that availability check. The five billing
+regression tests passed with zero failures/errors in the isolated preview.
+
+Master admin login and existing portal SSO/inventory passed. All five production
+containers remain healthy; client/template installed-module counts stay 93/86.
+All nine public articles work in Chinese and English with working old links;
+all 17 drafts remain private in both languages. Original dates for all 26 posts
+and all 41 attachment hashes still match. Receiving bank account details still
+need to be supplied; transfers are manually confirmed, not automatically settled.
+
+Evidence is stored in the dated `bluewms-product-catalog` operational directory
+and the server release directory, outside Git. The private preview is stopped.
