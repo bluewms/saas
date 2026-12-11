@@ -9,6 +9,14 @@ class ResConfigSettings(models.TransientModel):
     _inherit = 'res.config.settings'
 
     @api.model
+    def _get_view(self, view_id=None, view_type='form', **options):
+        arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type == 'form':
+            for widget in arch.xpath("//widget[@name='res_config_dev_tool']"):
+                widget.getparent().remove(widget)
+        return arch, view
+
+    @api.model
     def _install_modules(self, modules):
         if self.env.user.has_group('access_apps.group_allow_apps_only_from_settings'):
             return super(ResConfigSettings, self.sudo())._install_modules(modules)

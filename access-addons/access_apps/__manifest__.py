@@ -15,7 +15,7 @@
     "license": "Other OSI approved licence",  # MIT
     # "price": 10.00,
     "currency": "EUR",
-    "depends": ["access_restricted"],
+    "depends": ["access_restricted", "web"],
     "external_dependencies": {"python": [], "bin": []},
     "data": ["security/access_apps_security.xml", "security/ir.access.csv"],
     "demo": [],
