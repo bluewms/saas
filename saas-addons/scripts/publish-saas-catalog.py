@@ -1,4 +1,4 @@
-"""Publish the two verified offers on the staging store in one Odoo shell transaction."""
+"""Publish the WMS and Supply Chain subscriptions. Publish BlueDTS separately."""
 from odoo import Command
 
 assert env.cr.dbname in ('bluecatalog_test_1216', 'saas_master')
@@ -55,17 +55,6 @@ supply.product_tmpl_id.with_context(lang='en_US').write({
 })
 supply.product_tmpl_id.with_context(lang='zh_CN').name = '供应链基础订阅'
 prices = {'supply_month': (supply.month_product_id, 100), 'supply_year': (supply.year_product_id, 1000)}
-for key, en, zh, price in [
-    ('dts_warehouse', 'BlueDTS · Warehouse with one user (1 month)', 'BlueDTS · 仓库（含 1 位用户，1 个月）', 125),
-    ('dts_extra', 'BlueDTS · Extra user (1 month)', 'BlueDTS · 额外用户（1 个月）', 25),
-]:
-    service = configure(key, 'product.product', {
-        **sale, 'name': en, 'list_price': price, 'is_saas_product': False,
-    })
-    service.product_tmpl_id.with_context(lang='zh_CN').name = zh
-    service.product_tmpl_id.website_published = True
-    assert not service.product_tmpl_id.is_saas_product and not service.product_tmpl_id.saas_package_id
-    prices[key] = service, price
 for currency, scale in [('usd', 1), ('cny', 6)]:
     pl = env.ref(namespace + 'pricelist_' + currency)
     assert pl.active and pl.selectable and pl.currency_id.name.lower() == currency
@@ -81,7 +70,7 @@ for currency, scale in [('usd', 1), ('cny', 6)]:
         assert pl._get_product_price(product, 1) == amount * scale
 # Odoo copies inherited views when the parent is website-specific. Only
 # synchronize unmodified copies of our two extensions, never the parent pages.
-for key in ('dts_purchase', 'trial_steps'):
+for key in ('trial_steps',):
     source = env.ref('bluewms_saas_catalog.' + key)
     localized = source.with_context(lang='zh_CN').arch_db
     assert localized != source.with_context(lang='en_US').arch_db

@@ -1,6 +1,6 @@
 {
     "name": "BlueWMS SaaS Catalog and Trial Review",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "author": "BlueWMS",
     "license": "AGPL-3",
     "depends": ["bluewms_saas_website"],

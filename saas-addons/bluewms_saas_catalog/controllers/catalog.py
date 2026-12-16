@@ -25,6 +25,10 @@ def _published(product):
     return product.active and product.sale_ok and product.product_tmpl_id.website_published
 
 
+def _available_service(product):
+    return product and _published(product) and not product.product_tmpl_id.is_saas_product
+
+
 def _offers(selected=None):
     env = request.env
     offers = {}
@@ -37,62 +41,63 @@ def _offers(selected=None):
             if package.is_package and _published(package.month_product_id) and any(
                 entry.state == 'done' for entry in package.operator_ids
             ):
-                offers[code] = package
-    if selected and selected != 'dts':
-        return offers
-    for code in ('dts_warehouse', 'dts_extra'):
-        product = env.ref('bluewms_sales_settings.' + code, raise_if_not_found=False)
-        if product and _published(product.sudo()) and not product.sudo().product_tmpl_id.is_saas_product:
-            offers[code] = product.sudo()
+                offers[code] = {
+                    'month': (package.month_product_id, env.ref('saas_product.product_users_monthly')),
+                    'year': (package.year_product_id, env.ref('saas_product.product_users_annually')),
+                }
+    sale = env['sale.order'].sudo()
+    if not selected or selected == 'dts':
+        pairs = sale._dts_products()
+        if all(_available_service(p) for pair in pairs.values() for p in pair):
+            offers['dts'] = pairs
+    if not selected or selected in ('wms-local', 'dts-local'):
+        for code, pair in sale._deployment_products().items():
+            if (not selected or selected == code) and all(_available_service(p) for p in pair):
+                offers[code] = {'once': pair}
     return offers
 
 
 class Catalog(SaaSAppsController):
     @http.route()
-    def user_page(self, plan='wms', period='month', users=1, warehouses=1, extra=0, **kw):
+    def user_page(self, plan='wms', period='month', users=1, scenes=1, licenses=1, days=0, **kw):
         offers = _offers()
-        plans = [code for code in ('wms', 'supply') if code in offers]
-        if 'dts_warehouse' in offers and 'dts_extra' in offers:
-            plans.append('dts')
-        if not plans:
+        if not offers:
             return super().user_page(**kw)
-        if plan not in plans:
-            plan = plans[0]
+        if plan not in offers:
+            plan = next(iter(offers))
+        if period not in offers[plan]:
+            period = next(iter(offers[plan]))
         prices = request.env.website.pricelist_id
-
-        def quote(product):
-            return prices._get_product_price(product, 1)
-
-        rates = {}
-        for code in plans:
-            if code == 'dts':
-                rates[code] = {'month': [quote(offers['dts_warehouse']), quote(offers['dts_extra'])]}
-            else:
-                rates[code] = {
-                    'month': [quote(offers[code].month_product_id), quote(request.env.ref('saas_product.product_users_monthly'))],
-                    'year': [quote(offers[code].year_product_id), quote(request.env.ref('saas_product.product_users_annually'))],
-                }
+        rates = {
+            code: {
+                term: [prices._get_product_price(product, 1) for product in pair]
+                for term, pair in terms.items()
+            }
+            for code, terms in offers.items()
+        }
         return request.render('bluewms_saas_catalog.pricing', {
-            'plan': plan, 'period': 'year' if period == 'year' and plan != 'dts' else 'month',
-            'users': _quantity(users), 'warehouses': _quantity(warehouses), 'extra': _quantity(extra, 0),
-            'plans': plans, 'rates': rates, 'pricelist': prices, 'wms_id': offers['wms'].id if 'wms' in offers else False,
+            'plan': plan, 'period': period, 'users': _quantity(users), 'scenes': _quantity(scenes),
+            'licenses': _quantity(licenses), 'days': _quantity(days, 0),
+            'plans': list(offers), 'rates': rates, 'pricelist': prices,
+            'wms_id': request.env.ref('bluewms_sales_settings.wms_package').id if 'wms' in offers else False,
         })
 
     @http.route('/price/subscribe', type='http', auth='public', website=True, methods=['POST'])
-    def subscribe(self, plan, period, pricelist_id, users=1, warehouses=1, extra=0, **kw):
+    def subscribe(self, plan, period, pricelist_id, users=1, scenes=None, licenses=1, days=0, **kw):
         offers = _offers(plan)
         if website_pricelist(pricelist_id) != request.env.website.pricelist_id:
             return request.redirect('/price?' + url_encode({'plan': plan}))
-        if plan == 'dts':
-            if period != 'month' or 'dts_warehouse' not in offers or 'dts_extra' not in offers:
-                raise BadRequest()
-            lines = [(offers['dts_warehouse'], _quantity(warehouses)), (offers['dts_extra'], _quantity(extra, 0))]
-        elif plan in ('wms', 'supply') and plan in offers and period in ('month', 'year'):
-            user_key = 'monthly' if period == 'month' else 'annually'
-            lines = [(offers[plan][period + '_product_id'], 1),
-                     (request.env.ref('saas_product.product_users_' + user_key), _quantity(users))]
-        else:
+        if plan not in offers or period not in offers[plan]:
             raise BadRequest()
+        base, unit = offers[plan][period]
+        if period == 'once':
+            lines = [(base, _quantity(licenses)), (unit, _quantity(days, 0))]
+        elif plan == 'dts':
+            if scenes is None:  # An older browser tab still has the warehouse form.
+                return request.redirect('/price?plan=dts')
+            lines = [(base, 1), (unit, _quantity(scenes))]
+        else:
+            lines = [(base, 1), (unit, _quantity(users))]
         order = request.cart or request.env.website._create_cart()
         order._check_not_partially_paid()
         if order.state != 'draft':

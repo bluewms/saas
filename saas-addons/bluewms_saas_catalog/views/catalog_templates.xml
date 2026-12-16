@@ -22,73 +22,92 @@
                         <input type="hidden" name="plan" t-att-value="plan"/>
                         <input type="hidden" name="period" t-att-value="period"/>
                         <div class="bc-plans">
-                            <button type="button" t-foreach="plans" t-as="code" class="bc-plan o_no_wait_lazy_js"
-                                    t-att-data-plan="code" t-att-aria-pressed="'true' if code == plan else 'false'"
-                                    t-att-data-month="rates[code]['month'][0]" t-att-data-month-unit="rates[code]['month'][1]"
-                                    t-att-data-year="rates[code].get('year', [0, 0])[0]" t-att-data-year-unit="rates[code].get('year', [0, 0])[1]">
-                                <span class="bc-icon" aria-hidden="true">
-                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor"
-                                         stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                                        <path t-if="code == 'wms'" d="M3 24V9l11-6 11 6v15H3ZM7 24V12h14v12M7 16h14M7 20h14"/>
-                                        <path t-elif="code == 'supply'" d="M3 9h21l-5-5m6 15H4l5 5M7 5l-4 4m18 14 4-4"/>
-                                        <path t-else="" d="m14 2 11 6v12l-11 6-11-6V8l11-6ZM3 8l11 6 11-6M14 14v12M8.5 5l11 6v6"/>
-                                    </svg>
-                                </span>
-                                <span class="bc-copy">
-                                    <t t-if="code == 'wms'">
-                                        <strong>BlueWMS SaaS</strong>
-                                        <span>Manage receiving, locations and picking with barcode workflows and AI-assisted rules.</span>
-                                        <small>30 modules · First month free on approval</small>
-                                    </t>
-                                    <t t-elif="code == 'supply'">
-                                        <strong>Supply Chain</strong>
-                                        <span>Connect purchasing and vendor advances to receipts, sales, deliveries and accounting.</span>
-                                        <small>Sales · Purchasing · Inventory · Accounting</small>
-                                    </t>
-                                    <t t-else="">
-                                        <strong>BlueDTS</strong>
-                                        <span>Simulate warehouse layouts, AGV traffic and material flows before commissioning.</span>
-                                        <small>One user per warehouse included · No domain required</small>
-                                    </t>
-                                </span>
-                                <span class="bc-dot" aria-hidden="true"/>
-                            </button>
+                            <t t-foreach="plans" t-as="code">
+                                <h2 t-if="code_first and 'once' not in rates[code]" class="bc-category">SaaS subscriptions</h2>
+                                <h2 t-if="'once' in rates[code] and (code_first or 'once' not in rates[plans[code_index - 1]])" class="bc-category">On-premises</h2>
+                                <button type="button" class="bc-plan o_no_wait_lazy_js"
+                                        t-att-data-plan="code" t-att-aria-pressed="'true' if code == plan else 'false'"
+                                        t-att-data-month="rates[code].get('month', [0, 0])[0]" t-att-data-month-unit="rates[code].get('month', [0, 0])[1]"
+                                        t-att-data-once="rates[code].get('once', [0, 0])[0]" t-att-data-once-unit="rates[code].get('once', [0, 0])[1]"
+                                        t-att-data-year="rates[code].get('year', [0, 0])[0]" t-att-data-year-unit="rates[code].get('year', [0, 0])[1]">
+                                    <span class="bc-icon" aria-hidden="true">
+                                        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor"
+                                             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                            <path t-if="code in ('wms', 'wms-local')" d="M3 24V9l11-6 11 6v15H3ZM7 24V12h14v12M7 16h14M7 20h14"/>
+                                            <path t-elif="code == 'supply'" d="M3 9h21l-5-5m6 15H4l5 5M7 5l-4 4m18 14 4-4"/>
+                                            <path t-else="" d="m14 2 11 6v12l-11 6-11-6V8l11-6ZM3 8l11 6 11-6M14 14v12M8.5 5l11 6v6"/>
+                                        </svg>
+                                    </span>
+                                    <span class="bc-copy">
+                                        <t t-if="code == 'wms'">
+                                            <strong>BlueWMS SaaS</strong>
+                                            <span>Manage receiving, locations and picking with barcode workflows and AI-assisted rules.</span>
+                                            <small>30 modules · First month free on approval</small>
+                                        </t>
+                                        <t t-elif="code == 'supply'">
+                                            <strong>Supply Chain</strong>
+                                            <span>Connect purchasing and vendor advances to receipts, sales, deliveries and accounting.</span>
+                                            <small>Sales · Purchasing · Inventory · Accounting</small>
+                                        </t>
+                                        <t t-elif="code == 'wms-local'">
+                                            <strong>BlueWMS+ On-premises</strong>
+                                            <span>Run warehouse operations on your own infrastructure and connect your ERP and automation equipment.</span>
+                                            <small>Software license · Optional on-site service</small>
+                                        </t>
+                                        <t t-elif="code == 'dts-local'">
+                                            <strong>BlueDTS+ On-premises</strong>
+                                            <span>Simulate layouts, material flows and AGV routes using project data on your own servers.</span>
+                                            <small>Software license · Optional on-site service</small>
+                                        </t>
+                                        <t t-else="">
+                                            <strong>BlueDTS SaaS</strong>
+                                            <span>Simulate warehouse layouts, AGV traffic and material flows before commissioning.</span>
+                                            <small>Monthly or annual billing · Priced by scene</small>
+                                        </t>
+                                    </span>
+                                    <span class="bc-dot" aria-hidden="true"/>
+                                </button>
+                            </t>
                         </div>
                         <aside class="bc-panel">
-                            <h2 id="bc-name"><t t-if="plan == 'supply'">Supply Chain</t><t t-elif="plan == 'dts'">BlueDTS</t><t t-else="">BlueWMS SaaS</t></h2>
-                            <div class="bc-switch" data-part="saas" role="group" aria-label="Billing period" t-att-hidden="plan == 'dts'">
+                            <h2 id="bc-name"><t t-if="plan == 'supply'">Supply Chain</t><t t-elif="plan == 'dts'">BlueDTS SaaS</t><t t-elif="plan == 'wms-local'">BlueWMS+ On-premises</t><t t-elif="plan == 'dts-local'">BlueDTS+ On-premises</t><t t-else="">BlueWMS SaaS</t></h2>
+                            <div class="bc-switch" data-part="cloud" role="group" aria-label="Billing period" t-att-hidden="period == 'once'">
                                 <button type="button" data-period="month" class="o_no_wait_lazy_js">Monthly</button>
                                 <button type="button" data-period="year" class="o_no_wait_lazy_js">Annually</button>
                             </div>
-                            <t t-foreach="[('users', users, 1), ('warehouses', warehouses, 1), ('extra', extra, 0)]" t-as="row">
-                                <div class="bc-row" t-att-data-part="'saas' if row[0] == 'users' else 'dts'"
-                                     t-att-hidden="(plan == 'dts') == (row[0] == 'users')">
+                            <t t-set="kind" t-value="'local' if period == 'once' else ('dts' if plan == 'dts' else 'saas')"/>
+                            <t t-foreach="[('users', users, 'saas'), ('scenes', scenes, 'dts'), ('licenses', licenses, 'local'), ('days', days, 'local')]" t-as="row">
+                                <div class="bc-row" t-att-data-part="row[2]" t-att-hidden="row[2] != kind">
                                     <label t-att-for="row[0]">
                                         <t t-if="row[0] == 'users'">Users</t>
-                                        <t t-elif="row[0] == 'warehouses'">Warehouses</t>
-                                        <t t-else="">Extra users</t>
+                                        <t t-elif="row[0] == 'scenes'">Scenes</t>
+                                        <t t-elif="row[0] == 'licenses'">Software licenses</t>
+                                        <t t-else="">On-site service days</t>
                                     </label>
                                     <div class="bc-step">
                                         <button type="button" data-change="-1" aria-label="Decrease quantity" class="o_no_wait_lazy_js">−</button>
                                         <input type="number" t-att-id="row[0]" t-att-name="row[0]" t-att-value="str(row[1])"
-                                               t-att-min="str(row[2])" max="2147483647" required="required" inputmode="numeric"/>
+                                               t-att-min="'0' if row[0] == 'days' else '1'" max="2147483647" required="required" inputmode="numeric"/>
                                         <button type="button" data-change="1" aria-label="Increase quantity" class="o_no_wait_lazy_js">+</button>
                                     </div>
                                 </div>
                             </t>
                             <div class="bc-bill">
-                                <div><span data-part="saas">Base subscription</span><span data-part="dts">Warehouse licenses</span><b id="bc-base"/></div>
-                                <div><span data-part="saas">User subscriptions</span><span data-part="dts">Extra users</span><b id="bc-seats"/></div>
+                                <div><span data-part="cloud">Base subscription</span><span data-part="local">Software licenses</span><b id="bc-base"/></div>
+                                <div><span data-part="saas">User subscriptions</span><span data-part="dts">Scene subscriptions</span><span data-part="local">On-site service</span><b id="bc-seats"/></div>
                             </div>
                             <div class="bc-total" aria-live="polite">
-                                <strong id="bc-price"/><span data-term="month">/ month</span><span data-term="year">/ year</span>
+                                <strong id="bc-price"/><span data-term="month">/ month</span><span data-term="year">/ year</span><span data-term="once">Total</span>
                             </div>
                             <button id="bc-buy" type="submit" class="bc-cta">Buy now</button>
-                            <a id="bc-trial" class="bc-cta bc-alt" t-att-data-package="wms_id" data-part="wms"
+                            <a id="bc-trial" class="bc-cta bc-alt" t-att-data-package="wms_id" data-part="wms" t-att-hidden="plan != 'wms'"
                                href="/saas_apps_signup/make_database_for_trial">Apply for a free first month</a>
+                            <a id="bc-dts-trial" class="bc-cta bc-alt" data-part="dts" href="https://www.bluedts.com/"
+                               target="_blank" rel="noopener noreferrer" t-att-hidden="plan != 'dts'">Apply for a free trial</a>
+                            <p data-part="local">The license price covers software only. Add the total number of on-site service days for this order, or leave it at zero.</p>
                             <p data-part="wms">Your trial starts after our team reviews your application. The price above applies after the free month.</p>
                             <p data-part="supply">Choose your workspace subdomain at checkout.</p>
-                            <p data-part="dts">Each warehouse includes one user for one month. Add only the additional users you need.</p>
+                            <p data-part="dts">Choose how many simulation scenes you need. Apply for a free trial on the BlueDTS website.</p>
                             <p t-if="request.cart and request.cart.website_order_line">Buying this selection will replace the items in your current cart.</p>
                         </aside>
                     </form>
@@ -96,9 +115,19 @@
             </div>
         </t>
     </template>
+    <template id="wms_purchase" inherit_id="bluewms_saas_website.software">
+        <xpath expr="//div[hasclass('o_blue_site_hero_actions')]/a[@href='/contactus']" position="before">
+            <a href="/price?plan=wms-local" class="o_blue_site_button">Buy on-premises</a>
+        </xpath>
+    </template>
     <template id="dts_purchase" inherit_id="bluewms_saas_website.blue_dts">
         <xpath expr="//a[@href='https://www.bluedts.com/']" position="before">
-            <a href="/price?plan=dts" class="o_blue_site_button">Buy BlueDTS</a>
+            <a href="/price?plan=dts" class="o_blue_site_button">Buy BlueDTS SaaS</a>
+            <a href="/price?plan=dts-local" class="o_blue_site_button">Buy on-premises</a>
+        </xpath>
+        <xpath expr="//a[@href='https://www.bluedts.com/']" position="replace">
+            <a href="https://www.bluedts.com/" class="o_blue_site_button" target="_blank"
+               rel="noopener noreferrer">Apply for a free trial</a>
         </xpath>
     </template>
 </odoo>

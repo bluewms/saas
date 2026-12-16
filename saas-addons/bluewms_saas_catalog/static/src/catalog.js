@@ -3,7 +3,7 @@ function setupBlueCatalog() {
     if (!form) {
         return;
     }
-    const { plan, period, users, warehouses, extra, pricelist_id: pricelist } = form.elements;
+    const { plan, period, users, scenes, licenses, days, pricelist_id: pricelist } = form.elements;
     const cards = [...form.querySelectorAll("[data-plan]")];
     const terms = [...form.querySelectorAll("[data-period]")];
     const trial = form.querySelector("#bc-trial");
@@ -11,11 +11,20 @@ function setupBlueCatalog() {
     const format = new Intl.NumberFormat(document.documentElement.lang.replace("_", "-") || "en");
     const display = (price) => form.dataset.currency + " " + format.format(price);
 
+    const familyOf = (code) => code.endsWith("-local") ? "local" : "cloud";
+    let lastPeriod = "month";
+
     function refresh(save) {
-        const dts = plan.value === "dts";
-        if (dts) {
-            period.value = "month";
+        const family = familyOf(plan.value);
+        const local = family === "local";
+        if (local) {
+            period.value = "once";
+        } else if (period.value === "once") {
+            period.value = lastPeriod;
+        } else {
+            lastPeriod = period.value;
         }
+        const dts = plan.value === "dts";
         const card = cards.find((item) => item.dataset.plan === plan.value);
         for (const item of cards) {
             item.setAttribute("aria-pressed", item === card);
@@ -27,7 +36,7 @@ function setupBlueCatalog() {
         }
         form.querySelector("#bc-name").textContent = card.querySelector("strong").textContent;
         for (const part of form.querySelectorAll("[data-part]")) {
-            part.hidden = ![plan.value, dts ? "dts" : "saas"].includes(part.dataset.part);
+            part.hidden = ![plan.value, family, local ? "local" : dts ? "dts" : "saas"].includes(part.dataset.part);
             const input = part.querySelector("input");
             if (input) {
                 input.disabled = part.hidden;
@@ -39,12 +48,14 @@ function setupBlueCatalog() {
         }
         const base = Number(card.dataset[period.value]);
         const rate = Number(card.dataset[period.value + "Unit"]);
-        const count = dts ? Number(warehouses.value) : 1;
-        const seats = Number(dts ? extra.value : users.value);
-        const valid = dts ? warehouses.validity.valid && extra.validity.valid : users.validity.valid;
-        form.querySelector("#bc-base").textContent = valid ? display(base) + (dts ? " × " + count : "") : "—";
-        form.querySelector("#bc-seats").textContent = valid ? display(rate) + " × " + seats : "—";
-        form.querySelector("#bc-price").textContent = valid ? display(base * count + rate * seats) : "—";
+        const units = local ? days : dts ? scenes : users;
+        const quantity = Number(units.value);
+        const copies = local ? Number(licenses.value) : 1;
+        const valid = units.validity.valid && (!local || licenses.validity.valid);
+        const multiplier = local ? " × " + copies : "";
+        form.querySelector("#bc-base").textContent = valid ? display(base) + multiplier : "—";
+        form.querySelector("#bc-seats").textContent = valid ? display(rate) + " × " + quantity : "—";
+        form.querySelector("#bc-price").textContent = valid ? display(base * copies + rate * quantity) : "—";
         trialUrl.search = new URLSearchParams({
             saas_template_id: trial.dataset.package,
             period: period.value,
@@ -54,7 +65,9 @@ function setupBlueCatalog() {
         trial.href = trialUrl.href;
         if (save && valid) {
             const url = new URL(location.href);
-            for (const field of [plan, period, users, warehouses, extra]) {
+            url.searchParams.delete("warehouses");
+            url.searchParams.delete("extra");
+            for (const field of [plan, period, users, scenes, licenses, days]) {
                 if (field.disabled) {
                     url.searchParams.delete(field.name);
                 } else {

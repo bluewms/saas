@@ -3,29 +3,45 @@
 ## Staging catalog from 2026-12-16
 
 The store at `parallelworldsport.com/price` uses `bluewms_saas_catalog`.
-The four product menu entries stay in place. The store sells three offers.
+The product navigation stays in place. The pricing page lists the three SaaS
+offers first, followed by the two on-premises products.
 
 | Selection | Contents | Checkout |
 |---|---|---|
 | `?plan=wms` | BlueWMS SaaS, 30 modules | Paid subscription or application for a free first month |
 | `?plan=supply` | Supply Chain, including sales, purchases, stock, accounting and vendor advances | Paid subscription |
-| `?plan=dts` | BlueDTS, one month, one user per warehouse plus extra users | Ordinary service order |
+| `?plan=dts` | BlueDTS SaaS, priced by scene | Monthly or annual service order with a trial link to `https://www.bluedts.com/` |
+| `?plan=wms-local` | BlueWMS+ On-premises | Software licenses and optional on-site days |
+| `?plan=dts-local` | BlueDTS+ On-premises | Software licenses and optional on-site days |
 
-BlueWMS and Supply Chain share the monthly and annual quotations below.
-BlueDTS costs USD 125 or CNY 750 per warehouse and USD 25 or CNY 150 per
-additional user. Two warehouses with three additional users cost USD 325
-or CNY 1,950 for the month. The warehouse and additional user are ordinary
-Odoo service products. There is no SaaS user line, domain selection, approval,
-contract, automatic renewal or tenant job for BlueDTS. Fulfil it from the
-sales order. A fresh selection replaces the current unpaid cart.
+BlueWMS and Supply Chain use the base fee plus the number of users. BlueDTS SaaS
+uses the same base fee plus the number of simulation scenes, with a minimum of
+one. Four scenes cost CNY 1,200 or USD 200 monthly, CNY 12,000 or USD 2,000
+annually. BlueDTS trial requests open the external website in a new tab.
+The owner manages its DNS and access restrictions.
+
+| On-premises item | CNY | USD |
+|---|---:|---:|
+| BlueWMS+ software per license | 136,000 | 28,000 |
+| BlueDTS+ software per license | 136,000 | 28,000 |
+| On-site service per day | 3,000 | 1,000 |
+
+The two currencies have independent fixed prices for on-premises orders.
+The software price includes zero on-site days. Days apply to the whole order,
+so two licenses plus three days cost CNY 281,000 or USD 59,000. Service is
+a separate line on an on-premises order, omitted when days are zero.
+BlueDTS and on-premises sales use ordinary service products. They require
+no tenant, domain or approval. Fulfil these orders manually. A new selection
+replaces the current unpaid cart.
 
 ### Verify currency retention
 
 On the isolated clone, start a new browser session without a cart. Select CNY
-before adding the first product. Buy one BlueDTS warehouse without extra users.
+before adding the first product. Buy one BlueDTS SaaS scene for one month.
 Fill a test billing address and stop at the wire transfer screen. The cart and
 payment screen must both show CNY 750. Repeat with USD 125 in a fresh session.
-No domain prompt should appear. For a SaaS purchase, the registration callback
+Check a local license with three service days for CNY 145,000 or USD 31,000.
+No domain prompt should appear. For BlueWMS and Supply Chain, registration
 must preserve the quoted pricelist when moving the cart from the public partner
 to the new account. The verification script covers this callback.
 
@@ -60,17 +76,21 @@ password is shared. Existing accounts keep their credentials.
    installed 23 additional dependencies. Exclude `sale_rent`, `sale_rent_stock`
    and `om_account_asset`. No reference database business data is needed.
 3. On a disposable staging clone with cron, outgoing mail and queue runners
-   disabled, install `bluewms_saas_catalog` on the master. Run
-   `scripts/publish-saas-catalog.py` in its Odoo shell. It binds the original
-   WMS offer, publishes Supply Chain and BlueDTS and validates fixed rules
-   for both currencies before committing. The staging guards restrict the
-   operator and database names. Run `scripts/verify-saas-catalog.py` only on
+   disabled, install or update `bluewms_saas_catalog` on the master.
+   For the original setup, `scripts/publish-saas-catalog.py` binds the WMS
+   offer and publishes Supply Chain. On the existing staging store, run only
+   `scripts/publish-software-products.py` in the master Odoo shell after the
+   addon update. It reuses the merchant's `BlueDTS SaaS 基础订阅` copy, its
+   billing variants, and the two earlier service products that were renamed
+   by the merchant. It removes the copied WMS tenant link, sets the local
+   price rules, and verifies the quotations before committing. These guards
+   are specific to the staging data. Run `scripts/verify-saas-catalog.py` only on
    the clone. It simulates invoice callbacks locally, validates the review
    flow and rolls back all fixtures. Check both languages and currencies.
 4. Stage the tested commit using `scripts/sync-cloud-code.sh saas HEAD`.
    With the master paused and backed up, switch to the staged revision,
-   install the catalog addon on the master and execute the same publication
-   script there. Restart the master and verify the three selections. Preserve
+   update the catalog addon on the master and execute the same publication
+   script there. Restart the master and verify the five selections. Preserve
    the previous revision and paired backup for rollback. For a later domain
    change, review outstanding applications and update the operator and
    deployment checks before moving the store.
@@ -105,9 +125,9 @@ different HTML structures, this administrator-only migration writes the two
 language JSON bodies with parameterized SQL to avoid ORM HTML term realignment.
 The ordinary product/marketing pages use normal Odoo translations.
 
-## Approved quotation model
+## SaaS quotation model
 
-| Billing | USD base | USD per user | CNY base | CNY per user |
+| Billing | USD base | USD per user or scene | CNY base | CNY per user or scene |
 |---|---:|---:|---:|---:|
 | Monthly | 100 | 25 | 600 | 150 |
 | Annual | 1,000 | 250 | 6,000 | 1,500 |

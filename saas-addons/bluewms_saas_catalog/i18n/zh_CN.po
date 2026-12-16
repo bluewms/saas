@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20260926\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 05:25+0000\n"
-"PO-Revision-Date: 2026-12-16 05:25+0000\n"
+"POT-Creation-Date: 2026-12-16 07:17+0000\n"
+"PO-Revision-Date: 2026-12-16 07:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -36,20 +36,21 @@ msgstr "<span class=\"o_blue_site_eyebrow\">BlueWMS SaaS</span>"
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid ""
-"<span data-part=\"saas\">Base subscription</span><span data-"
-"part=\"dts\">Warehouse licenses</span><b id=\"bc-base\"/>"
+"<span data-part=\"cloud\">Base subscription</span><span data-"
+"part=\"local\">Software licenses</span><b id=\"bc-base\"/>"
 msgstr ""
-"<span data-part=\"saas\">基础订阅</span><span data-part=\"dts\">仓库授权</span><b "
-"id=\"bc-base\"/>"
+"<span data-part=\"cloud\">基础订阅</span><span data-part=\"local\">软件套数</span><b"
+" id=\"bc-base\"/>"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid ""
 "<span data-part=\"saas\">User subscriptions</span><span data-"
-"part=\"dts\">Extra users</span><b id=\"bc-seats\"/>"
+"part=\"dts\">Scene subscriptions</span><span data-part=\"local\">On-site "
+"service</span><b id=\"bc-seats\"/>"
 msgstr ""
-"<span data-part=\"saas\">用户订阅</span><span data-part=\"dts\">额外用户</span><b "
-"id=\"bc-seats\"/>"
+"<span data-part=\"saas\">用户订阅</span><span data-part=\"dts\">场景订阅</span><span"
+" data-part=\"local\">现场服务</span><b id=\"bc-seats\"/>"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.trial_steps
@@ -65,43 +66,65 @@ msgstr "<span>03</span>"
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid ""
 "<strong id=\"bc-price\"/><span data-term=\"month\">/ month</span><span data-"
-"term=\"year\">/ year</span>"
+"term=\"year\">/ year</span><span data-term=\"once\">Total</span>"
 msgstr ""
 "<strong id=\"bc-price\"/><span data-term=\"month\">/ 月</span><span data-"
-"term=\"year\">/ 年</span>"
+"term=\"year\">/ 年</span><span data-term=\"once\">合计</span>"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid ""
-"<strong>BlueDTS</strong>\n"
-"                                        <span>Simulate warehouse layouts, AGV traffic and material flows before commissioning.</span>\n"
-"                                        <small>One user per warehouse included · No domain required</small>"
+"<strong>BlueDTS SaaS</strong>\n"
+"                                            <span>Simulate warehouse layouts, AGV traffic and material flows before commissioning.</span>\n"
+"                                            <small>Monthly or annual billing · Priced by scene</small>"
 msgstr ""
-"<strong>BlueDTS</strong>\n"
-"                                        <span>在现场投产前，通过三维仿真验证仓库布局、AGV 调度和物料流转。</span>\n"
-"                                        <small>每仓含 1 位用户 · 无需申请域名</small>"
+"<strong>BlueDTS SaaS</strong>\n"
+"                                            <span>在现场投产前，通过三维仿真验证仓库布局、AGV 调度和物料流转。</span>\n"
+"                                            <small>按场景计费 · 支持月付和年付</small>"
+
+#. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid ""
+"<strong>BlueDTS+ On-premises</strong>\n"
+"                                            <span>Simulate layouts, material flows and AGV routes using project data on your own servers.</span>\n"
+"                                            <small>Software license · Optional on-site service</small>"
+msgstr ""
+"<strong>BlueDTS+ 本地部署</strong>\n"
+"                                            <span>在本地服务器上使用项目数据，仿真验证仓库布局、物料流转和 AGV 运行路线。</span>\n"
+"                                            <small>按套购买 · 现场服务按天另选</small>"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid ""
 "<strong>BlueWMS SaaS</strong>\n"
-"                                        <span>Manage receiving, locations and picking with barcode workflows and AI-assisted rules.</span>\n"
-"                                        <small>30 modules · First month free on approval</small>"
+"                                            <span>Manage receiving, locations and picking with barcode workflows and AI-assisted rules.</span>\n"
+"                                            <small>30 modules · First month free on approval</small>"
 msgstr ""
 "<strong>BlueWMS SaaS</strong>\n"
-"                                        <span>用条码管理收货、上架和拣货，用自然语言让 AI 协助配置仓储规则。</span>\n"
-"                                        <small>30 个模块 · 审核通过后首月免费</small>"
+"                                            <span>用条码管理收货、上架和拣货，用自然语言让 AI 协助配置仓储规则。</span>\n"
+"                                            <small>30 个模块 · 审核通过后首月免费</small>"
+
+#. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid ""
+"<strong>BlueWMS+ On-premises</strong>\n"
+"                                            <span>Run warehouse operations on your own infrastructure and connect your ERP and automation equipment.</span>\n"
+"                                            <small>Software license · Optional on-site service</small>"
+msgstr ""
+"<strong>BlueWMS+ 本地部署</strong>\n"
+"                                            <span>在企业自有环境中管理仓储作业，连接 ERP 系统与自动化设备。</span>\n"
+"                                            <small>按套购买 · 现场服务按天另选</small>"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid ""
 "<strong>Supply Chain</strong>\n"
-"                                        <span>Connect purchasing and vendor advances to receipts, sales, deliveries and accounting.</span>\n"
-"                                        <small>Sales · Purchasing · Inventory · Accounting</small>"
+"                                            <span>Connect purchasing and vendor advances to receipts, sales, deliveries and accounting.</span>\n"
+"                                            <small>Sales · Purchasing · Inventory · Accounting</small>"
 msgstr ""
 "<strong>供应链</strong>\n"
-"                                        <span>从采购预付款、验收入库到销售发货，让每一笔库存变动都有对应的业务单据和财务记录。</span>\n"
-"                                        <small>销售 · 采购 · 库存 · 会计</small>"
+"                                            <span>从采购预付款、验收入库到销售发货，让每一笔库存变动都有对应的业务单据和财务记录。</span>\n"
+"                                            <small>销售 · 采购 · 库存 · 会计</small>"
 
 #. module: bluewms_saas_catalog
 #: model:ir.model.fields.selection,name:bluewms_saas_catalog.selection__bluewms_trial__period__year
@@ -125,6 +148,12 @@ msgstr "申请已提交，等待审核"
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.trial_steps
 msgid "Apply for a free first month"
 msgstr "申请首月免费"
+
+#. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.dts_purchase
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid "Apply for a free trial"
+msgstr "申请免费试用"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.trial_form_view
@@ -153,8 +182,13 @@ msgstr "计费周期"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
-msgid "BlueDTS"
-msgstr "BlueDTS"
+msgid "BlueDTS SaaS"
+msgstr "BlueDTS SaaS"
+
+#. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid "BlueDTS+ On-premises"
+msgstr "BlueDTS+ 本地部署"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
@@ -172,19 +206,30 @@ msgid "BlueWMS Trial Application"
 msgstr "BlueWMS 试用申请"
 
 #. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid "BlueWMS+ On-premises"
+msgstr "BlueWMS+ 本地部署"
+
+#. module: bluewms_saas_catalog
 #: model:ir.model.fields,field_description:bluewms_saas_catalog.field_bluewms_trial__build_id
 msgid "Build"
 msgstr "租户"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.dts_purchase
-msgid "Buy BlueDTS"
-msgstr "购买 BlueDTS"
+msgid "Buy BlueDTS SaaS"
+msgstr "购买 BlueDTS SaaS"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid "Buy now"
 msgstr "立即购买"
+
+#. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.dts_purchase
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.wms_purchase
+msgid "Buy on-premises"
+msgstr "购买本地部署版"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
@@ -214,6 +259,21 @@ msgstr "请选择可用的价目表。"
 #: code:addons/bluewms_saas_catalog/models/sale_order.py:0
 msgid "Choose at least one BlueDTS warehouse in a separate order."
 msgstr "请为 BlueDTS 单独下单，并至少选择一个仓库。"
+
+#. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid ""
+"Choose how many simulation scenes you need. Apply for a free trial on the "
+"BlueDTS website."
+msgstr "按需要选择仿真场景数量。点击“申请免费试用”将前往 BlueDTS 官网。"
+
+#. module: bluewms_saas_catalog
+#. odoo-python
+#: code:addons/bluewms_saas_catalog/models/sale_order.py:0
+msgid ""
+"Choose one BlueDTS SaaS base and at least one scene for the same billing "
+"period."
+msgstr "请选择一份 BlueDTS SaaS 基础订阅和至少一个场景，计费周期需一致。"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
@@ -271,13 +331,6 @@ msgid "Display Name"
 msgstr "显示名称"
 
 #. module: bluewms_saas_catalog
-#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
-msgid ""
-"Each warehouse includes one user for one month. Add only the additional "
-"users you need."
-msgstr "按月购买，每个仓库已含 1 位用户。只需填写超出部分的用户数。"
-
-#. module: bluewms_saas_catalog
 #: model:ir.model.fields,field_description:bluewms_saas_catalog.field_bluewms_trial__email
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.trial_form
 msgid "Email"
@@ -305,11 +358,6 @@ msgstr "填写联系方式并选择工作区子域名。"
 #: code:addons/bluewms_saas_catalog/models/trial.py:0
 msgid "Enter your name and company."
 msgstr "请填写联系人和公司名称。"
-
-#. module: bluewms_saas_catalog
-#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
-msgid "Extra users"
-msgstr "额外用户"
 
 #. module: bluewms_saas_catalog
 #: model:ir.actions.act_window,name:bluewms_saas_catalog.action_trials
@@ -366,6 +414,16 @@ msgstr "月付"
 #: code:addons/bluewms_saas_catalog/models/trial.py:0
 msgid "No ready operator is available."
 msgstr "当前没有可用的服务节点。"
+
+#. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid "On-premises"
+msgstr "本地部署"
+
+#. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid "On-site service days"
+msgstr "现场服务天数"
 
 #. module: bluewms_saas_catalog
 #. odoo-python
@@ -458,9 +516,19 @@ msgid "Reviewed By"
 msgstr "审核人"
 
 #. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid "SaaS subscriptions"
+msgstr "SaaS 订阅"
+
+#. module: bluewms_saas_catalog
 #: model:ir.model,name:bluewms_saas_catalog.model_sale_order
 msgid "Sales Order"
 msgstr "销售订单"
+
+#. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid "Scenes"
+msgstr "场景数"
 
 #. module: bluewms_saas_catalog
 #: model:ir.model.fields,field_description:bluewms_saas_catalog.field_bluewms_trial__seats
@@ -473,6 +541,19 @@ msgid ""
 "Select BlueWMS SaaS, choose your team size and submit the trial form. Your "
 "free month starts on approval."
 msgstr "选择 BlueWMS SaaS 和用户数，提交试用申请。人工审核通过后，首月免费期开始计算。"
+
+#. module: bluewms_saas_catalog
+#. odoo-python
+#: code:addons/bluewms_saas_catalog/models/sale_order.py:0
+msgid ""
+"Select one on-premises product and use whole numbers for licenses and "
+"service days."
+msgstr "请选择一种本地部署软件，软件套数和现场服务天数须为整数。"
+
+#. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid "Software licenses"
+msgstr "软件套数"
 
 #. module: bluewms_saas_catalog
 #: model:ir.model.fields,field_description:bluewms_saas_catalog.field_bluewms_trial__state
@@ -502,6 +583,13 @@ msgid "Template"
 msgstr "套餐模板"
 
 #. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid ""
+"The license price covers software only. Add the total number of on-site "
+"service days for this order, or leave it at zero."
+msgstr "每套价格只含软件。现场服务按本单总天数另计，无需服务时选 0 天。"
+
+#. module: bluewms_saas_catalog
 #. odoo-python
 #: code:addons/bluewms_saas_catalog/models/trial.py:0
 msgid "The trial is unavailable."
@@ -529,11 +617,6 @@ msgstr "用户账号"
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid "Users"
 msgstr "用户数"
-
-#. module: bluewms_saas_catalog
-#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
-msgid "Warehouses"
-msgstr "仓库数"
 
 #. module: bluewms_saas_catalog
 #: model:ir.model.fields,field_description:bluewms_saas_catalog.field_bluewms_trial__website_id
