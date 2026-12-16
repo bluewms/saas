@@ -43,14 +43,14 @@
                 <div class="o_blue_site_slide_controls">
                     <div class="o_blue_site_container">
                         <div class="o_blue_site_pager">
-                            <button type="button" data-blue-index="0" aria-pressed="true" aria-label="BlueWMS+">01</button>
-                            <button type="button" data-blue-index="1" aria-pressed="false" aria-label="BlueWMS SaaS">02</button>
-                            <button type="button" data-blue-index="2" aria-pressed="false" aria-label="WCSLink">03</button>
-                            <button type="button" data-blue-index="3" aria-pressed="false" aria-label="BlueDTS">04</button>
+                            <button type="button" class="o_no_wait_lazy_js" data-blue-index="0" aria-pressed="true" aria-label="BlueWMS+">01</button>
+                            <button type="button" class="o_no_wait_lazy_js" data-blue-index="1" aria-pressed="false" aria-label="BlueWMS SaaS">02</button>
+                            <button type="button" class="o_no_wait_lazy_js" data-blue-index="2" aria-pressed="false" aria-label="WCSLink">03</button>
+                            <button type="button" class="o_no_wait_lazy_js" data-blue-index="3" aria-pressed="false" aria-label="BlueDTS">04</button>
                         </div>
                         <div class="o_blue_site_arrows">
-                            <button type="button" data-blue-step="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
-                            <button type="button" data-blue-step="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+                            <button type="button" class="o_no_wait_lazy_js" data-blue-step="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+                            <button type="button" class="o_no_wait_lazy_js" data-blue-step="1" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
                         </div>
                     </div>
                 </div>

@@ -5,11 +5,11 @@
             <a class="o_blue_site_brand" href="/" aria-label="BlueWMS home">
                 <img t-att-src="'/web/image/website/%s/logo' % website.id" alt="BlueWMS" loading="eager" width="164" height="42"/>
             </a>
-            <button class="o_blue_site_menu_toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bluewms-site-menu" data-blue-menu-toggle="true"><span/><span/><span/></button>
+            <button class="o_blue_site_menu_toggle o_no_wait_lazy_js" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bluewms-site-menu" data-blue-menu-toggle="true"><span/><span/><span/></button>
             <nav id="bluewms-site-menu" class="o_blue_site_menu top_menu" aria-label="Main navigation">
                 <t t-foreach="website.menu_id.child_id" t-as="menu">
                     <div t-if="menu.child_id" class="o_blue_site_nav_group">
-                        <button type="button" t-att-class="'o_blue_site_nav_parent is_active' if menu._is_active() else 'o_blue_site_nav_parent'" data-blue-submenu-toggle="true" aria-expanded="false" t-att-aria-controls="'bluewms-submenu-%s' % menu.id"><span t-field="menu.name"/><i class="o_blue_site_chevron" aria-hidden="true"/></button>
+                        <button type="button" t-att-class="'o_blue_site_nav_parent o_no_wait_lazy_js is_active' if menu._is_active() else 'o_blue_site_nav_parent o_no_wait_lazy_js'" data-blue-submenu-toggle="true" aria-expanded="false" t-att-aria-controls="'bluewms-submenu-%s' % menu.id"><span t-field="menu.name"/><i class="o_blue_site_chevron" aria-hidden="true"/></button>
                         <div class="o_blue_site_submenu" t-att-id="'bluewms-submenu-%s' % menu.id" hidden="hidden">
                             <a href="/products" class="o_blue_site_submenu_overview">All products <span aria-hidden="true">↗</span></a>
                             <a t-foreach="menu.child_id" t-as="product" t-att-href="product.url" t-att-class="'is_active' if product._is_active() else ''"><span t-field="product.name"/><small t-if="product.url == '/software'">Partner development and on-site deployment support</small><small t-elif="product.url == '/saas'">AI-powered customizable SaaS</small><small t-elif="product.url == '/wcs-link'">Connect business operations to equipment execution</small><small t-elif="product.url == '/blue-dts'">Warehouse simulation and digital twins</small></a>
