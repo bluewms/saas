@@ -2,12 +2,35 @@
 <odoo>
     <template id="blog_index" name="BlueWMS blog grid" inherit_id="website_blog.blog_post_short" priority="1000">
         <xpath expr="//t[@t-set='opt_blog_promoted_post']" position="attributes"><attribute name="t-value">False</attribute></xpath>
+        <xpath expr="//t[@t-set='opt_posts_loop_show_author']" position="attributes">
+            <attribute name="t-value">False</attribute>
+        </xpath>
         <xpath expr="//t[@t-set='opt_blog_cards_design']" position="attributes"><attribute name="t-value">True</attribute></xpath>
     </template>
     <template id="blog_navigation" name="BlueWMS blog introduction" inherit_id="website_blog.blogs_nav" priority="1000">
         <xpath expr="//t[@t-set='wblog_all_title_string']" position="replace"><t t-set="wblog_all_title_string">All blogs</t></xpath>
         <xpath expr="//h1[hasclass('h4-fs')]" position="replace">
-            <div class="o_blue_site_blog_intro"><span class="o_blue_site_eyebrow">FROM THE BLUEWMS BLOG</span><h1>About software. About warehouses.</h1><p>Product updates, real projects and technical insights.</p></div>
+            <div class="o_blue_site_blog_intro"><span class="o_blue_site_eyebrow">BlueWMS</span><h1>Warehouse journal</h1><p>Product releases, field notes and technical guides from the BlueWMS team.</p></div>
+        </xpath>
+    </template>
+    <template id="blog_desktop_toc" name="Article contents" inherit_id="website_blog.opt_blog_post_toc_display">
+        <xpath expr="//div[hasclass('o_wblog_toc')]/h2" position="replace">
+            <h2 class="small mb-3">In this article</h2>
+        </xpath>
+    </template>
+    <template id="blog_mobile_toc" name="Mobile article contents" inherit_id="website_blog.blog_post_content_mobile_toc">
+        <xpath expr="//div[hasclass('o_wblog_toc_mobile')]/h2" position="replace">
+            <h2 class="h6">In this article</h2>
+        </xpath>
+    </template>
+    <template id="blog_next" name="Related reading" inherit_id="website_blog.blog_post_next_compact">
+        <xpath expr="//h2[hasclass('h5')]" position="replace">
+            <h2 class="h5 mb-3">Related reading</h2>
+        </xpath>
+    </template>
+    <template id="blog_byline" name="BlueWMS editorial byline" inherit_id="website_blog.post_published_info">
+        <xpath expr="//div[@t-out='blog_post.author_name']" position="attributes">
+            <attribute name="t-out">'BlueWMS' if blog_post == env.ref('bluewms_editorial.bluedts_launch', raise_if_not_found=False) else blog_post.author_name</attribute>
         </xpath>
     </template>
 </odoo>

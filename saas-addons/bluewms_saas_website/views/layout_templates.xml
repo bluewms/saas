@@ -3,16 +3,15 @@
     <template id="header" name="BlueWMS website navigation">
         <div class="o_blue_site_container o_blue_site_nav navbar navbar-expand-lg">
             <a class="o_blue_site_brand" href="/" aria-label="BlueWMS home">
-                <img t-att-src="'/web/image/website/%s/logo' % website.id" alt="BlueWMS" width="164" height="42"/>
-                <span class="o_blue_site_brand_tag">AI + SaaS</span>
+                <img t-att-src="'/web/image/website/%s/logo' % website.id" alt="BlueWMS" loading="eager" width="164" height="42"/>
             </a>
             <button class="o_blue_site_menu_toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="bluewms-site-menu" data-blue-menu-toggle="true"><span/><span/><span/></button>
             <nav id="bluewms-site-menu" class="o_blue_site_menu top_menu" aria-label="Main navigation">
                 <t t-foreach="website.menu_id.child_id" t-as="menu">
                     <div t-if="menu.child_id" class="o_blue_site_nav_group">
-                        <button type="button" t-att-class="'o_blue_site_nav_parent is_active' if menu._is_active() else 'o_blue_site_nav_parent'" data-blue-submenu-toggle="true" aria-expanded="false" t-att-aria-controls="'bluewms-submenu-%s' % menu.id"><span t-field="menu.name"/><span aria-hidden="true">⌄</span></button>
+                        <button type="button" t-att-class="'o_blue_site_nav_parent is_active' if menu._is_active() else 'o_blue_site_nav_parent'" data-blue-submenu-toggle="true" aria-expanded="false" t-att-aria-controls="'bluewms-submenu-%s' % menu.id"><span t-field="menu.name"/><i class="o_blue_site_chevron" aria-hidden="true"/></button>
                         <div class="o_blue_site_submenu" t-att-id="'bluewms-submenu-%s' % menu.id" hidden="hidden">
-                            <a t-att-href="menu.url" class="o_blue_site_submenu_overview">All products <span aria-hidden="true">↗</span></a>
+                            <a href="/products" class="o_blue_site_submenu_overview">All products <span aria-hidden="true">↗</span></a>
                             <a t-foreach="menu.child_id" t-as="product" t-att-href="product.url" t-att-class="'is_active' if product._is_active() else ''"><span t-field="product.name"/><small t-if="product.url == '/software'">Partner development and on-site deployment support</small><small t-elif="product.url == '/saas'">AI-powered customizable SaaS</small><small t-elif="product.url == '/wcs-link'">Connect business operations to equipment execution</small><small t-elif="product.url == '/blue-dts'">Warehouse simulation and digital twins</small></a>
                         </div>
                     </div>
@@ -33,7 +32,7 @@
         <div class="o_blue_site_container">
             <div class="o_blue_site_footer_top">
                 <div><a class="o_blue_site_footer_brand" href="/">BlueWMS<span>®</span></a><p>A more organized warehouse.<br/>Simpler logistics.</p></div>
-                <div><h3>Products</h3><a href="/software">BlueWMS+ · Partner solutions</a><a href="/saas">BlueWMS SaaS · AI customization</a><a href="/wcs-link">WCS Link</a><a href="/blue-dts">Blue DTS</a></div>
+                <div><h3>Products</h3><a href="/software">BlueWMS+ · Partner solutions</a><a href="/saas">BlueWMS SaaS · AI customization</a><a href="/wcs-link">WCSLink</a><a href="/blue-dts">BlueDTS</a></div>
                 <div><h3>Explore</h3><a href="/blog">Blog and product updates</a><a href="/price">SaaS plans and pricing</a><a href="/contactus#about">About BlueWMS</a><a href="/contactus">Contact BlueWMS</a><a href="/privacy">Privacy policy</a></div>
                 <div><h3>Let's talk</h3><a class="o_blue_site_footer_email" href="mailto:lang@bluewms.com">lang@bluewms.com <span aria-hidden="true">↗</span></a><a href="tel:4008533551">400 853 3551</a><p class="o_blue_site_footer_address">Ningbo, China<br/>6 Longxing Road, Yinzhou District</p></div>
             </div>
@@ -51,9 +50,14 @@
         </xpath>
     </template>
 
+
     <template id="cta" name="BlueWMS shared call to action">
-        <section class="o_blue_site_cta" data-snippet="s_text_block" data-name="Get started with BlueWMS">
-            <div class="o_blue_site_container o_blue_site_cta_inner"><div><span class="o_blue_site_eyebrow">YOUR NEXT WAREHOUSE STARTS HERE</span><h2>Connect your next warehouse.</h2><p>Start with BlueWMS SaaS and build the warehouse workflows your business needs.</p></div><a class="o_blue_site_button o_blue_site_button_white" href="/price">Choose a plan and get started <span aria-hidden="true">↗</span></a></div>
+        <section class="o_blue_site_cta">
+            <div class="o_blue_site_container o_blue_site_cta_inner">
+                <div><h2>Try BlueWMS SaaS for a month.</h2>
+                    <p>Start with 30 modules and a private workspace for your team.</p></div>
+                <a class="o_blue_site_button o_blue_site_button_white" href="/price">Explore plans <span aria-hidden="true">→</span></a>
+            </div>
         </section>
     </template>
 </odoo>
