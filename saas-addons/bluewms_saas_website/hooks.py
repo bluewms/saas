@@ -112,7 +112,7 @@ def _configure_bilingual_content(env, website):
             '/software': 'Custom warehouse software, integration and on-site deployment support for automation integrators, equipment suppliers and solution partners.',
             '/saas': 'Standard warehouse software with five AI natural-language customization domains. Base subscription plus user licenses. First month free.',
             '/wcs-link': 'Connect WMS tasks to equipment workflows through orchestration, communication and execution feedback.',
-            '/blue-dts': '3D warehouse simulation and digital twins connecting layouts, AGVs and WCS tasks. Visit www.bluedts.com.',
+            '/blue-dts': '3D warehouse simulation and digital twins connecting layouts, AGVs and WCS tasks. Visit bluedts.com.',
             '/contactus': 'Meet the team behind BlueWMS. Warehouse management and automation software, modular architecture and our own AI customization.',
         }[url]
         page.with_context(lang='en_US').write({'name': name, 'website_meta_title': title, 'website_meta_description': description})

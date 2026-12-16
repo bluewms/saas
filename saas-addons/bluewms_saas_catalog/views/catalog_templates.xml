@@ -109,7 +109,7 @@
                             <button id="bc-buy" type="submit" class="bc-cta">Buy now</button>
                             <a id="bc-trial" class="bc-cta bc-alt" t-att-data-package="wms_id" data-part="wms" t-att-hidden="plan != 'wms'"
                                href="/saas_apps_signup/make_database_for_trial">Apply for a free first month</a>
-                            <a id="bc-dts-trial" class="bc-cta bc-alt" data-part="dts" href="https://www.bluedts.com/"
+                            <a id="bc-dts-trial" class="bc-cta bc-alt" data-part="dts" href="https://bluedts.com/"
                                target="_blank" rel="noopener noreferrer" t-att-hidden="plan != 'dts'">Apply for a free trial</a>
                             <p data-part="local">The license price covers software only. Add the total number of on-site service days for this order, or leave it at zero.</p>
                             <p data-part="wms">Your trial starts after our team reviews your application. The price above applies after the free month.</p>
@@ -134,12 +134,12 @@
         </xpath>
     </template>
     <template id="dts_purchase" inherit_id="bluewms_saas_website.blue_dts">
-        <xpath expr="//a[@href='https://www.bluedts.com/']" position="before">
+        <xpath expr="//div[hasclass('o_blue_site_hero_actions')]/a[@target='_blank']" position="before">
             <a href="/price?plan=dts" class="o_blue_site_button">Buy BlueDTS SaaS</a>
             <a href="/price?plan=dts-local" class="o_blue_site_button">Buy on-premises</a>
         </xpath>
-        <xpath expr="//a[@href='https://www.bluedts.com/']" position="replace">
-            <a href="https://www.bluedts.com/" class="o_blue_site_button" target="_blank"
+        <xpath expr="//div[hasclass('o_blue_site_hero_actions')]/a[@target='_blank']" position="replace">
+            <a href="https://bluedts.com/" class="o_blue_site_button" target="_blank"
                rel="noopener noreferrer">Apply for a free trial</a>
         </xpath>
     </template>

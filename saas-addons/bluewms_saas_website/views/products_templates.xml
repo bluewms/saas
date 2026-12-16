@@ -108,7 +108,7 @@
                     <span class="o_blue_site_eyebrow" t-translation="off">BlueDTS</span>
                     <h1>Factory simulation<br/>and digital twins</h1>
                     <p>Plan your factory, test material flows and reuse the model to monitor operations after launch.</p>
-                    <div class="o_blue_site_hero_actions"><a class="o_blue_site_button" href="https://www.bluedts.com/" target="_blank" rel="noopener noreferrer">Visit BlueDTS <span aria-hidden="true">↗</span></a><a t-if="release and release.website_published and release.active and release.website_id == website" class="o_blue_site_text_link" t-att-href="release.website_url">Read the release story <span aria-hidden="true">→</span></a></div>
+                    <div class="o_blue_site_hero_actions"><a class="o_blue_site_button" href="https://bluedts.com/" target="_blank" rel="noopener noreferrer">Visit BlueDTS <span aria-hidden="true">↗</span></a><a t-if="release and release.website_published and release.active and release.website_id == website" class="o_blue_site_text_link" t-att-href="release.website_url">Read the release story <span aria-hidden="true">→</span></a></div>
                 </div>
             </section>
             <section class="o_blue_site_section">

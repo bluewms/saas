@@ -11,7 +11,7 @@ three licenses. Switching tabs restores the previous selection in each group.
 |---|---|---|
 | `?plan=wms` | BlueWMS SaaS, 30 modules | Paid subscription or application for a free first month |
 | `?plan=supply` | Supply Chain, including sales, purchases, stock, accounting and vendor advances | Paid subscription |
-| `?plan=dts` | BlueDTS SaaS, priced by scene | Monthly or annual service order with a trial link to `https://www.bluedts.com/` |
+| `?plan=dts` | BlueDTS SaaS, priced by scene | Monthly or annual service order with a trial link to `https://bluedts.com/` |
 | `?plan=wms-local` | BlueWMS+ On-premises | Software licenses and optional on-site days |
 | `?plan=dts-local` | BlueDTS+ On-premises | Software licenses and optional on-site days |
 | `?plan=wcs-local` | WCSLink On-premises | Software licenses and optional on-site days |
@@ -20,7 +20,7 @@ BlueWMS and Supply Chain use the base fee plus the number of users. BlueDTS SaaS
 uses the same base fee plus the number of simulation scenes, with a minimum of
 one. Four scenes cost CNY 1,200 or USD 200 monthly, CNY 12,000 or USD 2,000
 annually. BlueDTS trial requests open the external website in a new tab.
-The owner manages its DNS and access restrictions.
+Cloudflare redirects the legacy www address to the apex, preserving paths and query strings.
 
 | On-premises item | CNY | USD |
 |---|---:|---:|
@@ -121,7 +121,7 @@ validation/publication and professional development for extensions outside those
 rule domains.
 
 Blue DTS is presented as a product in testing, with a link to
-`https://www.bluedts.com/`. Do not load-test that rate-limited test website.
+`https://bluedts.com/`. Do not load-test that rate-limited test website.
 Company information appears beneath contact details at `/contactus#about`.
 
 Templates use English source terms and native `i18n/zh_CN.po` translations.

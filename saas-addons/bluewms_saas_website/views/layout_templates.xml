@@ -20,7 +20,7 @@
                 <div class="o_blue_site_mobile_actions"><a href="/my/builds">My workspace</a><a href="/price">Choose a plan <span aria-hidden="true">↗</span></a></div>
             </nav>
             <div class="o_blue_site_nav_actions">
-                <div class="o_blue_site_languages" t-translation="off"><a data-blue-language="zh" t-att-href="url_localized(lang_code='zh_CN', prefetch_langs=True, force_default_lang=True)" t-att-class="'is_active' if lang == 'zh_CN' else ''">中文</a><span>/</span><a data-blue-language="en" t-att-href="url_localized(lang_code='en_US', prefetch_langs=True, force_default_lang=True)" t-att-class="'is_active' if lang == 'en_US' else ''">EN</a></div>
+                <div class="o_blue_site_languages" t-translation="off"><a data-blue-language="zh" t-att-href="'/website/lang/zh_CN?r=' + quote_plus(url_localized(lang_code='zh_CN', prefetch_langs=True) or '/')" t-att-class="'is_active' if lang == 'zh_CN' else ''">中文</a><span>/</span><a data-blue-language="en" t-att-href="'/website/lang/en?r=' + quote_plus(url_localized(lang_code='en_US', prefetch_langs=True) or '/')" t-att-class="'is_active' if lang == 'en_US' else ''">EN</a></div>
                 <a t-if="env.user._is_public()" class="o_blue_site_login" href="/web/login">Log in</a>
                 <a t-else="" class="o_blue_site_login" href="/my/builds">My workspace</a>
                 <a class="o_blue_site_button o_blue_site_button_small" href="/price"><span class="o_blue_site_full_cta">Choose a plan</span><span class="o_blue_site_short_cta">Plans</span> <span aria-hidden="true">↗</span></a>

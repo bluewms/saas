@@ -84,6 +84,13 @@ function setupBlueCatalog() {
                 }
             }
             history.replaceState(history.state, "", url);
+            // Refresh the Odoo language links when the quote changes without a page load.
+            for (const link of document.querySelectorAll('[data-blue-language][href^="/website/lang/"]')) {
+                const switchUrl = new URL(link.href);
+                const target = new URL(switchUrl.searchParams.get("r") || "/", location.origin);
+                switchUrl.searchParams.set("r", target.pathname + url.search);
+                link.setAttribute("href", switchUrl.pathname + switchUrl.search);
+            }
         }
     }
     form.addEventListener("click", (event) => {
