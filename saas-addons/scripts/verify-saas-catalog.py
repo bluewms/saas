@@ -173,3 +173,32 @@ assert counts()[3] == after[3] + 1
 print('CHECK Supply Chain paid callback, correct package, one job after replay')
 env.cr.rollback()
 print('CHECK rolled back', counts())
+
+
+# The signup callback moves the cart to a partner with a different default currency.
+cart = env['sale.order'].create(
+    {
+        'partner_id': website.partner_id.id,
+        'website_id': website.id,
+        'pricelist_id': pricelist.id,
+        'order_line': [
+            (0, 0, {'product_id': product.id, 'product_uom_qty': qty})
+            for product, qty in [
+                (supply.month_product_id, 1),
+                (env.ref('saas_product.product_users_monthly'), 4),
+            ]
+        ],
+    }
+)
+assert cart.amount_total == 1200
+admin.saas_pending_signup = {
+    'sale_order_id': cart.id,
+    'cart_partner_id': cart.partner_id.id,
+    'operator_id': operator.id,
+    'database_name': 'supplycallback16',
+}
+admin._complete_saas_signup()
+print('CHECK checkout after signup', cart.pricelist_id.name, cart.currency_id.name, cart.amount_total)
+assert cart.partner_id == admin.partner_id and cart.build_id.admin_user == admin
+assert cart.pricelist_id == pricelist and cart.amount_total == 1200
+env.cr.rollback()

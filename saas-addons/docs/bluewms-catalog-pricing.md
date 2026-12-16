@@ -19,6 +19,16 @@ Odoo service products. There is no SaaS user line, domain selection, approval,
 contract, automatic renewal or tenant job for BlueDTS. Fulfil it from the
 sales order. A fresh selection replaces the current unpaid cart.
 
+### Verify currency retention
+
+On the isolated clone, start a new browser session without a cart. Select CNY
+before adding the first product. Buy one BlueDTS warehouse without extra users.
+Fill a test billing address and stop at the wire transfer screen. The cart and
+payment screen must both show CNY 750. Repeat with USD 125 in a fresh session.
+No domain prompt should appear. For a SaaS purchase, the registration callback
+must preserve the quoted pricelist when moving the cart from the public partner
+to the new account. The verification script covers this callback.
+
 ### Review a BlueWMS trial
 
 The public application is at `/saas_apps_signup/make_database_for_trial`.

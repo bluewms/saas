@@ -4,6 +4,7 @@ from odoo import http
 from odoo.addons.saas_apps.controllers.main import SaaSAppsController
 from odoo.addons.saas_apps_signup.controllers.main import Main
 from odoo.addons.saas_apps_signup.controllers.pricing import website_pricelist
+from odoo.addons.website_sale.models.website import PRICELIST_SELECTED_SESSION_CACHE_KEY
 from odoo.exceptions import UserError
 from odoo.http import request
 from werkzeug.exceptions import BadRequest
@@ -106,6 +107,9 @@ class Catalog(SaaSAppsController):
         actual = {line.product_id.id: line.product_uom_qty for line in order.order_line if not line.display_type}
         if order.pricelist_id != request.env.website.pricelist_id or actual != {p.id: q for p, q in lines if q}:
             raise BadRequest()
+        # Odoo's currency switcher only remembers an explicit selection if a
+        # cart already existed. Keep this validated choice through billing.
+        request.session[PRICELIST_SELECTED_SESSION_CACHE_KEY] = order.pricelist_id.id
         return request.redirect('/shop/cart')
 
 

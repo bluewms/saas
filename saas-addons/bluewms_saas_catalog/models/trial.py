@@ -3,7 +3,9 @@ import secrets
 from urllib.parse import urlsplit
 
 from odoo import api, fields, models, tools
+from odoo.addons.website_sale.models.website import PRICELIST_SELECTED_SESSION_CACHE_KEY
 from odoo.exceptions import AccessError, ValidationError
+from odoo.http import request
 from psycopg2.errors import UniqueViolation
 
 
@@ -156,6 +158,17 @@ class Users(models.Model):
         """Old verification links must not create a trial without review."""
         self.ensure_one()
         options = self.saas_pending_signup or {}
+        if cart_id := options.get('sale_order_id'):
+            # Partner assignment normally resets the order currency but leaves
+            # the quoted line amounts unchanged. Preserve the validated quote.
+            cart = self.env['sale.order'].browse(int(cart_id)).exists()
+            if cart and cart.website_id and cart.pricelist_id._is_available_on_website(cart.website_id):
+                with self.env.protecting([cart._fields['pricelist_id']], cart):
+                    result = super()._complete_saas_signup()
+                if request and request.env.website == cart.website_id:
+                    request.session[PRICELIST_SELECTED_SESSION_CACHE_KEY] = cart.pricelist_id.id
+                    request.env.website.sudo().pricelist_id = cart.pricelist_id
+                return result
         if options.get('sale_order_id') or not options.get('period'):
             return super()._complete_saas_signup()
         trial = self.env['bluewms.trial'].sudo()
