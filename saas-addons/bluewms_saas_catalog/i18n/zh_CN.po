@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20260926\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 07:17+0000\n"
-"PO-Revision-Date: 2026-12-16 07:17+0000\n"
+"POT-Creation-Date: 2026-12-16 07:13+0000\n"
+"PO-Revision-Date: 2026-12-16 07:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -75,56 +75,67 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid ""
 "<strong>BlueDTS SaaS</strong>\n"
-"                                            <span>Simulate warehouse layouts, AGV traffic and material flows before commissioning.</span>\n"
-"                                            <small>Monthly or annual billing · Priced by scene</small>"
+"                                        <span>Simulate warehouse layouts, AGV traffic and material flows before commissioning.</span>\n"
+"                                        <small>Monthly or annual billing · Priced by scene</small>"
 msgstr ""
 "<strong>BlueDTS SaaS</strong>\n"
-"                                            <span>在现场投产前，通过三维仿真验证仓库布局、AGV 调度和物料流转。</span>\n"
-"                                            <small>按场景计费 · 支持月付和年付</small>"
+"                                        <span>在现场投产前，通过三维仿真验证仓库布局、AGV 调度和物料流转。</span>\n"
+"                                        <small>按场景计费 · 支持月付和年付</small>"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid ""
 "<strong>BlueDTS+ On-premises</strong>\n"
-"                                            <span>Simulate layouts, material flows and AGV routes using project data on your own servers.</span>\n"
-"                                            <small>Software license · Optional on-site service</small>"
+"                                        <span>Simulate layouts, material flows and AGV routes using project data on your own servers.</span>\n"
+"                                        <small>Software license · Optional on-site service</small>"
 msgstr ""
 "<strong>BlueDTS+ 本地部署</strong>\n"
-"                                            <span>在本地服务器上使用项目数据，仿真验证仓库布局、物料流转和 AGV 运行路线。</span>\n"
-"                                            <small>按套购买 · 现场服务按天另选</small>"
+"                                        <span>在本地服务器上使用项目数据，仿真验证仓库布局、物料流转和 AGV 运行路线。</span>\n"
+"                                        <small>按套购买 · 现场服务按天另选</small>"
+
+#. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid ""
+"<strong>WCSLink On-premises</strong>\n"
+"                                        <span>Connect your WMS to AGVs, conveyors and automated storage systems. Track each task through completion.</span>\n"
+"                                        <small>Software license · Optional on-site service</small>"
+msgstr ""
+"<strong>WCSLink 本地部署</strong>\n"
+"                                        <span>对接仓储管理系统与 AGV、输送线和立体库，跟踪设备任务从下发到完成的全过程。</span>\n"
+"                                        <small>按套购买 · 现场服务按天另选</small>"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid ""
 "<strong>BlueWMS SaaS</strong>\n"
-"                                            <span>Manage receiving, locations and picking with barcode workflows and AI-assisted rules.</span>\n"
-"                                            <small>30 modules · First month free on approval</small>"
+"                                        <span>Manage receiving, locations and picking with barcode workflows and AI-assisted rules.</span>\n"
+"                                        <small>30 modules · First month free on approval</small>"
 msgstr ""
 "<strong>BlueWMS SaaS</strong>\n"
-"                                            <span>用条码管理收货、上架和拣货，用自然语言让 AI 协助配置仓储规则。</span>\n"
-"                                            <small>30 个模块 · 审核通过后首月免费</small>"
+"                                        <span>用条码管理收货、上架和拣货，用自然语言让 AI 协助配置仓储规则。</span>\n"
+"                                        <small>30 个模块 · 审核通过后首月免费</small>"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid ""
 "<strong>BlueWMS+ On-premises</strong>\n"
-"                                            <span>Run warehouse operations on your own infrastructure and connect your ERP and automation equipment.</span>\n"
-"                                            <small>Software license · Optional on-site service</small>"
+"                                        <span>Run warehouse operations on your own infrastructure and connect your ERP and automation equipment.</span>\n"
+"                                        <small>Software license · Optional on-site service</small>"
 msgstr ""
 "<strong>BlueWMS+ 本地部署</strong>\n"
-"                                            <span>在企业自有环境中管理仓储作业，连接 ERP 系统与自动化设备。</span>\n"
-"                                            <small>按套购买 · 现场服务按天另选</small>"
+"                                        <span>在企业自有环境中管理仓储作业，连接 ERP 系统与自动化设备。</span>\n"
+"                                        <small>按套购买 · 现场服务按天另选</small>"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid ""
 "<strong>Supply Chain</strong>\n"
-"                                            <span>Connect purchasing and vendor advances to receipts, sales, deliveries and accounting.</span>\n"
-"                                            <small>Sales · Purchasing · Inventory · Accounting</small>"
+"                                        <span>Connect purchasing and vendor advances to receipts, sales, deliveries and accounting.</span>\n"
+"                                        <small>Sales · Purchasing · Inventory · Accounting</small>"
 msgstr ""
 "<strong>供应链</strong>\n"
-"                                            <span>从采购预付款、验收入库到销售发货，让每一笔库存变动都有对应的业务单据和财务记录。</span>\n"
-"                                            <small>销售 · 采购 · 库存 · 会计</small>"
+"                                        <span>从采购预付款、验收入库到销售发货，让每一笔库存变动都有对应的业务单据和财务记录。</span>\n"
+"                                        <small>销售 · 采购 · 库存 · 会计</small>"
 
 #. module: bluewms_saas_catalog
 #: model:ir.model.fields.selection,name:bluewms_saas_catalog.selection__bluewms_trial__period__year
@@ -192,6 +203,11 @@ msgstr "BlueDTS+ 本地部署"
 
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid "WCSLink On-premises"
+msgstr "WCSLink 本地部署"
+
+#. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid "BlueWMS SaaS"
 msgstr "BlueWMS SaaS"
 
@@ -228,6 +244,7 @@ msgstr "立即购买"
 #. module: bluewms_saas_catalog
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.dts_purchase
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.wms_purchase
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.wcs_purchase
 msgid "Buy on-premises"
 msgstr "购买本地部署版"
 
@@ -235,6 +252,11 @@ msgstr "购买本地部署版"
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid "Buying this selection will replace the items in your current cart."
 msgstr "点击立即购买后，购物车中的商品将替换为本次选择。"
+
+#. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid "Customers in China may order in CNY. For orders outside China, please use USD."
+msgstr "中国区可按人民币价格订购，中国区以外请使用美元订购。"
 
 #. module: bluewms_saas_catalog
 #. odoo-python
@@ -322,6 +344,11 @@ msgstr "申请时间"
 #: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
 msgid "Decrease quantity"
 msgstr "减少数量"
+
+#. module: bluewms_saas_catalog
+#: model_terms:ir.ui.view,arch_db:bluewms_saas_catalog.pricing
+msgid "Deployment"
+msgstr "部署方式"
 
 #. module: bluewms_saas_catalog
 #: model:ir.model.fields,field_description:bluewms_saas_catalog.field_bluewms_trial__display_name

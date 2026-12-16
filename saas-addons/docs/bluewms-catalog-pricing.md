@@ -3,8 +3,9 @@
 ## Staging catalog from 2026-12-16
 
 The store at `parallelworldsport.com/price` uses `bluewms_saas_catalog`.
-The product navigation stays in place. The pricing page lists the three SaaS
-offers first, followed by the two on-premises products.
+The product navigation stays in place. The pricing page groups its six products
+under two tabs. SaaS displays three subscriptions and On-premises displays
+three licenses. Switching tabs restores the previous selection in each group.
 
 | Selection | Contents | Checkout |
 |---|---|---|
@@ -13,6 +14,7 @@ offers first, followed by the two on-premises products.
 | `?plan=dts` | BlueDTS SaaS, priced by scene | Monthly or annual service order with a trial link to `https://www.bluedts.com/` |
 | `?plan=wms-local` | BlueWMS+ On-premises | Software licenses and optional on-site days |
 | `?plan=dts-local` | BlueDTS+ On-premises | Software licenses and optional on-site days |
+| `?plan=wcs-local` | WCSLink On-premises | Software licenses and optional on-site days |
 
 BlueWMS and Supply Chain use the base fee plus the number of users. BlueDTS SaaS
 uses the same base fee plus the number of simulation scenes, with a minimum of
@@ -24,15 +26,22 @@ The owner manages its DNS and access restrictions.
 |---|---:|---:|
 | BlueWMS+ software per license | 136,000 | 28,000 |
 | BlueDTS+ software per license | 136,000 | 28,000 |
+| WCSLink software per license | 68,000 | 14,000 |
 | On-site service per day | 3,000 | 1,000 |
 
 The two currencies have independent fixed prices for on-premises orders.
 The software price includes zero on-site days. Days apply to the whole order,
-so two licenses plus three days cost CNY 281,000 or USD 59,000. Service is
-a separate line on an on-premises order, omitted when days are zero.
+so two BlueWMS+ or BlueDTS+ licenses plus three days cost CNY 281,000 or
+USD 59,000. One WCSLink license plus three days costs CNY 77,000 or
+USD 17,000. Service appears on a separate order line only when days are
+greater than zero.
 BlueDTS and on-premises sales use ordinary service products. They require
 no tenant, domain or approval. Fulfil these orders manually. A new selection
 replaces the current unpaid cart.
+
+The last note below the purchase button tells customers in China they can
+order in CNY and directs customers outside China to order in USD. Currency
+selection stays manual. The catalog does not restrict it by IP or address.
 
 ### Verify currency retention
 
@@ -40,7 +49,9 @@ On the isolated clone, start a new browser session without a cart. Select CNY
 before adding the first product. Buy one BlueDTS SaaS scene for one month.
 Fill a test billing address and stop at the wire transfer screen. The cart and
 payment screen must both show CNY 750. Repeat with USD 125 in a fresh session.
-Check a local license with three service days for CNY 145,000 or USD 31,000.
+Check a BlueDTS+ license with three days for CNY 145,000 or USD 31,000.
+Repeat with WCSLink for CNY 77,000 or USD 17,000. At zero days the cart
+must contain only the selected license.
 No domain prompt should appear. For BlueWMS and Supply Chain, registration
 must preserve the quoted pricelist when moving the cart from the public partner
 to the new account. The verification script covers this callback.
@@ -78,19 +89,22 @@ password is shared. Existing accounts keep their credentials.
 3. On a disposable staging clone with cron, outgoing mail and queue runners
    disabled, install or update `bluewms_saas_catalog` on the master.
    For the original setup, `scripts/publish-saas-catalog.py` binds the WMS
-   offer and publishes Supply Chain. On the existing staging store, run only
-   `scripts/publish-software-products.py` in the master Odoo shell after the
-   addon update. It reuses the merchant's `BlueDTS SaaS 基础订阅` copy, its
+   offer and publishes Supply Chain. The original five-product
+   release used `scripts/publish-software-products.py` after the addon update.
+   It reuses the merchant's `BlueDTS SaaS 基础订阅` copy, its
    billing variants, and the two earlier service products that were renamed
    by the merchant. It removes the copied WMS tenant link, sets the local
    price rules, and verifies the quotations before committing. These guards
-   are specific to the staging data. Run `scripts/verify-saas-catalog.py` only on
+   are specific to the staging data. For the upgrade from that release, run
+   only `scripts/publish-wcs-link.py` in the master Odoo shell after the addon
+   update. It adds the single license and two fixed prices, reusing the
+   existing service product. Run `scripts/verify-saas-catalog.py` only on
    the clone. It simulates invoice callbacks locally, validates the review
    flow and rolls back all fixtures. Check both languages and currencies.
 4. Stage the tested commit using `scripts/sync-cloud-code.sh saas HEAD`.
    With the master paused and backed up, switch to the staged revision,
    update the catalog addon on the master and execute the same publication
-   script there. Restart the master and verify the five selections. Preserve
+   script there. Restart the master and verify all six selections. Preserve
    the previous revision and paired backup for rollback. For a later domain
    change, review outstanding applications and update the operator and
    deployment checks before moving the store.

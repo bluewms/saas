@@ -174,19 +174,27 @@ for invalid in [
         pass
 print('CHECK DTS standalone order, no queue, no SaaS contract, no domain')
 deployments = env['sale.order']._deployment_products()
-for software, day in deployments.values():
+license_prices = {'wms-local': 136000, 'dts-local': 136000, 'wcs-local': 68000}
+assert deployments.keys() == license_prices.keys()
+for code, (software, day) in deployments.items():
+    price = license_prices[code]
     assert not (software | day).product_tmpl_id.filtered('is_saas_product')
     assert day.uom_id == env.ref('uom.product_uom_day')
-    for items, total in [([(software, 1)], 136000), ([(software, 2), (day, 3)], 281000)]:
+    for items, total in [([(software, 1)], price), ([(software, 2), (day, 3)], 2 * price + 9000)]:
         order = verify_payment(items, total)
         assert not order.build_id and counts() == after
-for items in [[(day, 1)], [(software, 1), (day, 1.5)], [(software, 1), (monthly, 1)]]:
+for items in [
+    [(day, 1)],
+    [(software, 1), (day, 1.5)],
+    [(software, 1), (monthly, 1)],
+    [(deployments['wcs-local'][0], 1), (deployments['wms-local'][0], 1)],
+]:
     try:
         verify_payment(items, 0)
         assert False
     except ValidationError:
         pass
-print('CHECK both licenses, zero days, multiple licenses with optional days, no provisioning')
+print('CHECK all three licenses, zero days, multiple licenses with optional days, no provisioning')
 supply = env.ref('bluewms_sales_settings.supply_chain')
 operator = supply.operator_ids.filtered(lambda d: d.state == 'done').operator_id
 build = env['saas.db']._create_website_build_draft(admin, operator, 'supplycheck16')

@@ -24,14 +24,16 @@ class SaleOrder(models.Model):
         return {
             'wms-local': (self._store_product('wms_local'), day),
             'dts-local': (self._store_product('dts_local'), day),
+            'wcs-local': (self._store_product('wcs_local'), day),
         }
 
     def _validate_saas_subscription(self):
         self.ensure_one()
         lines = self.order_line.filtered(lambda line: not line.display_type)
-        deployments = self._deployment_products()
-        licenses = deployments['wms-local'][0] | deployments['dts-local'][0]
-        service = deployments['wms-local'][1]
+        licenses = self.env['product.product']
+        for software, _day in self._deployment_products().values():
+            licenses |= software
+        service = self._store_product('onsite_day')
         if lines.product_id & (licenses | service):
             if (
                 len(lines.product_id & licenses) != 1

@@ -5,6 +5,7 @@ function setupBlueCatalog() {
     }
     const { plan, period, users, scenes, licenses, days, pricelist_id: pricelist } = form.elements;
     const cards = [...form.querySelectorAll("[data-plan]")];
+    const families = [...form.querySelectorAll("[data-family]")];
     const terms = [...form.querySelectorAll("[data-period]")];
     const trial = form.querySelector("#bc-trial");
     const trialUrl = new URL(trial.href);
@@ -12,11 +13,13 @@ function setupBlueCatalog() {
     const display = (price) => form.dataset.currency + " " + format.format(price);
 
     const familyOf = (code) => code.endsWith("-local") ? "local" : "cloud";
+    const lastPlan = { cloud: "wms", local: "wms-local" };
     let lastPeriod = "month";
 
     function refresh(save) {
         const family = familyOf(plan.value);
         const local = family === "local";
+        lastPlan[family] = plan.value;
         if (local) {
             period.value = "once";
         } else if (period.value === "once") {
@@ -24,9 +27,15 @@ function setupBlueCatalog() {
         } else {
             lastPeriod = period.value;
         }
+        for (const tab of families) {
+            const active = tab.dataset.family === family;
+            tab.classList.toggle("active", active);
+            tab.setAttribute("aria-pressed", active);
+        }
         const dts = plan.value === "dts";
         const card = cards.find((item) => item.dataset.plan === plan.value);
         for (const item of cards) {
+            item.hidden = familyOf(item.dataset.plan) !== family;
             item.setAttribute("aria-pressed", item === card);
         }
         for (const button of terms) {
@@ -82,7 +91,15 @@ function setupBlueCatalog() {
         if (!button) {
             return;
         }
-        if (button.dataset.plan) {
+        if (button.dataset.family) {
+            const family = button.dataset.family;
+            const available = cards.filter((item) => familyOf(item.dataset.plan) === family);
+            const chosen = available.find((item) => item.dataset.plan === lastPlan[family]) || available[0];
+            if (!chosen) {
+                return;
+            }
+            plan.value = chosen.dataset.plan;
+        } else if (button.dataset.plan) {
             plan.value = button.dataset.plan;
         } else if (button.dataset.period) {
             period.value = button.dataset.period;

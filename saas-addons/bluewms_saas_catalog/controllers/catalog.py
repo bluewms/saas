@@ -50,7 +50,7 @@ def _offers(selected=None):
         pairs = sale._dts_products()
         if all(_available_service(p) for pair in pairs.values() for p in pair):
             offers['dts'] = pairs
-    if not selected or selected in ('wms-local', 'dts-local'):
+    if not selected or selected.endswith('-local'):
         for code, pair in sale._deployment_products().items():
             if (not selected or selected == code) and all(_available_service(p) for p in pair):
                 offers[code] = {'once': pair}
