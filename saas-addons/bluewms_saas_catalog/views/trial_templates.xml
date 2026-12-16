@@ -1,0 +1,87 @@
+<odoo>
+    <template id="trial_form" name="BlueWMS free month">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure o_blue_site bc-store">
+                <section class="o_blue_site_container bc-grid">
+                    <div class="bc-intro">
+                        <span class="o_blue_site_eyebrow">BlueWMS SaaS</span>
+                        <h1>Apply for a free first month</h1>
+                        <p>Tell us who will use BlueWMS and choose a workspace address. We will contact you to confirm the details before activation.</p>
+                        <p><a href="/price">Back to pricing</a></p>
+                    </div>
+                    <form id="bc-apply" class="bc-panel" method="post" action="/saas_apps_signup/make_database_for_trial">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="hidden" name="saas_template_id" t-att-value="template_id"/>
+                        <input type="hidden" name="max_users_limit" t-att-value="seats"/>
+                        <input type="hidden" name="period" t-att-value="period"/>
+                        <input type="hidden" name="pricelist_id" t-att-value="pricelist.id"/>
+                        <input type="text" name="company_website" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+                        <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+                        <label for="database_name">Workspace subdomain</label>
+                        <div class="input-group bc-domain">
+                            <input id="database_name" type="text" name="database_name" class="form-control" autocapitalize="off"
+                                   t-att-value="database_name" required="required" maxlength="63" placeholder="example"/>
+                            <span class="input-group-text" t-out="suffix"/>
+                        </div>
+                        <small>Enter the prefix only. Use letters, numbers and hyphens.</small>
+                        <label for="organization">Company</label>
+                        <input class="form-control" id="organization" name="organization" t-att-value="organization" maxlength="160" required="required" autocomplete="organization"/>
+                        <label for="contact">Contact name</label>
+                        <input class="form-control" id="contact" name="contact" t-att-value="contact" maxlength="160" required="required" autocomplete="name"/>
+                        <label for="email">Email</label>
+                        <input class="form-control" id="email" name="email" type="email" t-att-value="email" maxlength="254" required="required" autocomplete="email"/>
+                        <label for="phone">Phone</label>
+                        <input class="form-control" id="phone" name="phone" type="tel" t-att-value="phone" maxlength="40" required="required" autocomplete="tel"/>
+                        <button class="bc-cta" type="submit">Apply for a free first month</button>
+                    </form>
+                </section>
+            </div>
+        </t>
+    </template>
+    <template id="trial_received" name="Application received">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure o_blue_site bc-store">
+                <section class="o_blue_site_container bc-intro">
+                    <span class="o_blue_site_eyebrow">BlueWMS SaaS</span>
+                    <h1>Application received</h1>
+                    <p>Your application is pending review. We will contact you by email or phone. Your free month starts when your application is approved.</p>
+                    <a href="/">Back to home</a>
+                </section>
+            </div>
+        </t>
+    </template>
+    <template id="domain_suffix">
+        <span t-if="operator_id" class="input-group-text"
+              t-out="request.env['bluewms.trial'].sudo()._suffix(request.env['saas.operator'].sudo().browse(int(operator_id)))"/>
+    </template>
+    <template id="paid_domain" inherit_id="saas_apps_signup.portal_create_build">
+        <xpath expr="//input[@id='database_name']" position="replace">
+            <div class="input-group bc-domain">$0<t t-call="bluewms_saas_catalog.domain_suffix"/></div>
+        </xpath>
+        <xpath expr="//label[@for='database_name']" position="replace">
+            <label for="database_name" class="col-form-label">Workspace subdomain</label>
+        </xpath>
+        <xpath expr="//button[@id='send_form']" position="replace">
+            <button type="submit" id="send_form" class="btn btn-primary">Confirm subdomain</button>
+        </xpath>
+    </template>
+    <template id="signup_domain" inherit_id="saas_apps_signup.additional_fields">
+        <xpath expr="//input[@id='database_name']" position="replace">
+            <div class="input-group bc-domain">$0<t t-call="bluewms_saas_catalog.domain_suffix"/></div>
+        </xpath>
+        <xpath expr="//label[@for='database_name']" position="replace">
+            <label for="database_name" class="form-label">Workspace subdomain</label>
+        </xpath>
+    </template>
+    <template id="trial_steps" inherit_id="bluewms_saas_website.saas">
+        <xpath expr="//div[hasclass('o_blue_site_four_steps')]/article[2]" position="replace">
+            <article><span>02</span><h3>Apply for a free first month</h3><p>Enter your contact details and choose a workspace subdomain.</p></article>
+        </xpath>
+        <xpath expr="//div[hasclass('o_blue_site_four_steps')]/article[3]" position="replace">
+            <article><span>03</span><h3>Review and activation</h3><p>Our team confirms your details and approves your workspace before the trial begins.</p></article>
+        </xpath>
+        <xpath expr="//section[hasclass('o_blue_site_faq')]//details[@open]/p" position="replace">
+            <p>Select BlueWMS SaaS, choose your team size and submit the trial form. Your free month starts on approval.</p>
+        </xpath>
+    </template>
+</odoo>

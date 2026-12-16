@@ -1,0 +1,164 @@
+$bc-blue: #105bea;
+$bc-border: #d9e2ee;
+$bc-ink: #101e34;
+$bc-muted: #53647a;
+
+.bc-store {
+    background: linear-gradient(145deg, #f0f6ff 0%, #fafcff 45%, #f3f7fc 100%);
+    padding: clamp(36px, 5vw, 76px) 0 clamp(60px, 7vw, 114px);
+    color: $bc-ink;
+
+    [hidden] { display: none !important; }
+    button { cursor: pointer; color: inherit; font: inherit; }
+    button:disabled { opacity: .4; cursor: default; }
+    .bc-heading, .bc-row, .bc-bill > div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    .bc-heading { margin-bottom: 32px; align-items: flex-end; flex-wrap: wrap; }
+    .bc-heading h1, .bc-intro h1 {
+        font-size: clamp(34px, 4.25vw, 62px);
+        margin: 14px 0 0;
+        line-height: 1.13;
+    }
+    .bc-intro {
+        padding-top: 24px;
+        p { margin-top: 24px; max-width: 520px; color: $bc-muted; font-size: 18px; line-height: 1.75; }
+        a { color: $bc-blue; text-decoration: none; font-weight: 600; }
+    }
+    .bc-grid {
+        display: grid;
+        gap: clamp(24px, 4.5vw, 74px);
+        grid-template-columns: minmax(0, 1.36fr) minmax(372px, 1fr);
+        align-items: start;
+    }
+    .bc-plans { display: grid; gap: 16px; }
+    .bc-plan {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        text-align: left;
+        align-items: start;
+        gap: 20px;
+        padding: clamp(20px, 2vw, 32px);
+        border: 1px solid $bc-border;
+        border-radius: 18px;
+        background: #fff;
+        transition: box-shadow .16s, border-color .16s;
+        &:hover { border-color: #8eb7fc; }
+        &[aria-pressed="true"] {
+            border-color: $bc-blue;
+            box-shadow: inset 0 0 0 1px $bc-blue, 0 10px 32px rgba(13, 69, 150, .07);
+            .bc-icon { color: #fff; background: $bc-blue; }
+            .bc-dot { border: 6px solid $bc-blue; }
+            small { color: $bc-blue; }
+        }
+    }
+    .bc-dot { width: 20px; height: 20px; border: 1.5px solid #b9c9dc; margin-top: 4px; border-radius: 100%; }
+    .bc-icon {
+        display: grid;
+        place-items: center;
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        border-radius: 14px;
+        background: #edf4ff;
+        color: $bc-blue;
+    }
+    .bc-copy {
+        display: grid;
+        gap: 10px;
+        strong { font-size: clamp(22px, 1.8vw, 28px); letter-spacing: -.03em; line-height: 1.2; }
+        span { color: $bc-muted; line-height: 1.6; font-size: 16px; }
+        small { font-size: 13px; font-weight: 600; color: #37516e; }
+    }
+    .bc-panel {
+        padding: clamp(24px, 2.6vw, 42px);
+        background: #fff;
+        border: 1px solid $bc-border;
+        box-shadow: 0 16px 46px rgba(13, 50, 100, .07);
+        border-radius: 20px;
+        h2 { font-size: 27px; margin: 0 0 22px; }
+        p, small { font-size: 14px; color: $bc-muted; line-height: 1.65; }
+        p { margin: 16px 0 0; }
+    }
+    .bc-switch {
+        padding: 4px;
+        border-radius: 12px;
+        display: flex;
+        gap: 4px;
+        background: #eaf0f8;
+        a, button {
+            text-decoration: none;
+            border: none;
+            background: transparent;
+            text-align: center;
+            flex: 1;
+            padding: 9px 20px;
+            color: $bc-muted;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            &.active { background: #fff; color: $bc-blue; box-shadow: 0 2px 7px #102e5c12; }
+        }
+    }
+    .bc-row { margin: 24px 0; label { margin: 0; font-weight: 600; } }
+    .bc-step {
+        display: flex;
+        align-items: center;
+        border: 1px solid $bc-border;
+        border-radius: 10px;
+        button { width: 38px; height: 40px; color: $bc-blue; font-size: 20px; border: 0; background: transparent; }
+        input { appearance: textfield; width: 64px; text-align: center; border: 0; font-weight: 600; }
+        input::-webkit-inner-spin-button, input::-webkit-outer-spin-button { appearance: none; }
+    }
+    .bc-bill {
+        padding: 20px 0;
+        margin: 22px 0;
+        border-block: 1px solid $bc-border;
+        font-size: 15px;
+        color: $bc-muted;
+        div + div { margin-top: 12px; }
+        b { color: $bc-ink; font-weight: 500; }
+    }
+    .bc-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; color: $bc-muted; margin-bottom: 22px; }
+    #bc-price { color: $bc-ink; font-size: clamp(29px, 2.6vw, 40px); line-height: 1.15; letter-spacing: -.04em; overflow-wrap: anywhere; }
+    .bc-cta {
+        display: block;
+        width: 100%;
+        border-radius: 11px;
+        border: 1px solid $bc-blue;
+        text-decoration: none;
+        padding: 13px 16px;
+        color: #fff;
+        background: $bc-blue;
+        font-size: 16px;
+        text-align: center;
+        font-weight: 600;
+        &:hover { background: #074ac7; color: #fff; }
+        &.bc-alt { background: #fff; color: $bc-blue; margin-top: 12px; &:hover { background: #eff6ff; } }
+    }
+    #bc-apply {
+        label { display: block; margin: 16px 0 7px; font-weight: 600; }
+        label:first-of-type { margin-top: 0; }
+        .form-control { padding: 10px 12px; color: $bc-ink; }
+        small { display: block; margin-top: 6px; }
+        .bc-cta { margin-top: 24px; }
+    }
+
+    @media (max-width: 860px) {
+        .bc-grid { grid-template-columns: minmax(0, 1fr); }
+        .bc-intro { padding-top: 0; }
+    }
+    @media (max-width: 560px) {
+        .bc-heading { margin-bottom: 18px; }
+        .bc-plans { gap: 10px; }
+        .bc-plan { padding: 17px; gap: 10px; grid-template-columns: 1fr auto; }
+        .bc-copy { gap: 6px; span { font-size: 14px; } }
+        .bc-icon { display: none; }
+        .bc-panel { padding: 18px; }
+        .bc-step input { width: 44px; }
+    }
+}
+.bc-domain .input-group-text { color: $bc-ink; background: #edf4ff; padding-inline: 9px; font-size: clamp(12px, 3.2vw, 15px); }

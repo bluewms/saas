@@ -1,5 +1,70 @@
 # Product catalog, bilingual website and fixed USD/CNY quotations
 
+## Staging catalog from 2026-12-16
+
+The store at `parallelworldsport.com/price` uses `bluewms_saas_catalog`.
+The four product menu entries stay in place. The store sells three offers.
+
+| Selection | Contents | Checkout |
+|---|---|---|
+| `?plan=wms` | BlueWMS SaaS, 30 modules | Paid subscription or application for a free first month |
+| `?plan=supply` | Supply Chain, including sales, purchases, stock, accounting and vendor advances | Paid subscription |
+| `?plan=dts` | BlueDTS, one month, one user per warehouse plus extra users | Ordinary service order |
+
+BlueWMS and Supply Chain share the monthly and annual quotations below.
+BlueDTS costs USD 125 or CNY 750 per warehouse and USD 25 or CNY 150 per
+additional user. Two warehouses with three additional users cost USD 325
+or CNY 1,950 for the month. The warehouse and additional user are ordinary
+Odoo service products. There is no SaaS user line, domain selection, approval,
+contract, automatic renewal or tenant job for BlueDTS. Fulfil it from the
+sales order. A fresh selection replaces the current unpaid cart.
+
+### Review a BlueWMS trial
+
+The public application is at `/saas_apps_signup/make_database_for_trial`.
+Only a pending request is recorded on submission. The prefix is entered by
+the applicant and the suffix is derived from the ready operator's URL template.
+Pending requests do not reserve domains. Under SaaS → Free month applications
+(`/odoo/bluewms-trials`), a SaaS manager checks the applicant, contact details,
+workspace owner and domain. Approval rechecks availability, links the owner,
+creates the draft and the one-month trial contract, then queues provisioning.
+The billing period and pricelist apply after that month. Rejection leaves
+the domain free. Review actions are single-use.
+
+Contact the applicant manually. For a new portal account, direct the owner
+to the password reset link on the login page after approval. No temporary
+password is shared. Existing accounts keep their credentials.
+
+### Prepare and verify the staging deployment
+
+1. Take a paired backup. Use the 13 MuK addons from the existing BlueWMS
+   mount. From `bluewms/bluesaas` revision `7e8c6f9`, mount just the exported
+   `purchase_vendorbill_advance` folder under a read-only client addons root
+   `/mnt/bluesaas-addons`. Append the root to the client addons path and
+   recreate the client service. Do not mount a second copy of MuK.
+2. In the staging master shell with the scripts directory as working directory,
+   run `prepare-supply-chain.py` once. It queues creation of the clean template
+   `supply_chain_template_20`. Wait for the deployment to finish. Compare the
+   installed module names to `scripts/supply-chain-modules.txt`. The list covers
+   142 modules including 128 standard Odoo modules. The initial deployment
+   installed 23 additional dependencies. Exclude `sale_rent`, `sale_rent_stock`
+   and `om_account_asset`. No reference database business data is needed.
+3. On a disposable staging clone with cron, outgoing mail and queue runners
+   disabled, install `bluewms_saas_catalog` on the master. Run
+   `scripts/publish-saas-catalog.py` in its Odoo shell. It binds the original
+   WMS offer, publishes Supply Chain and BlueDTS and validates fixed rules
+   for both currencies before committing. The staging guards restrict the
+   operator and database names. Run `scripts/verify-saas-catalog.py` only on
+   the clone. It simulates invoice callbacks locally, validates the review
+   flow and rolls back all fixtures. Check both languages and currencies.
+4. Stage the tested commit using `scripts/sync-cloud-code.sh saas HEAD`.
+   With the master paused and backed up, switch to the staged revision,
+   install the catalog addon on the master and execute the same publication
+   script there. Restart the master and verify the three selections. Preserve
+   the previous revision and paired backup for rollback. For a later domain
+   change, review outstanding applications and update the operator and
+   deployment checks before moving the store.
+
 ## Website content
 
 The product menu has four children: BlueWMS+ (`/software`), BlueWMS SaaS (`/saas`),
@@ -39,7 +104,7 @@ The ordinary product/marketing pages use normal Odoo translations.
 
 One user costs USD 125 or CNY 750 monthly. Four users cost USD 200 or CNY 1,200
 monthly; their annual total is USD 2,000 or CNY 12,000. Annual pricing retains the
-previous ten-month equivalent. The first-month trial remains unchanged.
+previous ten-month equivalent. Only BlueWMS offers a free first month, subject to approval.
 
 The existing package sale product is the base subscription (quantity one), and
 the user product carries the chosen user quantity. `configure-bluewms-pricing.py`
@@ -52,8 +117,8 @@ prices; this changes new quotations and subscriptions only.
 The price page reads native pricelist prices, not a visual-only multiplier.
 Currency switching uses Odoo's pricelist route and preserves the user count and
 billing period in the page URL. Checkout therefore uses the same saved currency
-and amounts. The signup flow validates the selected website pricelist and stores
-it with the pending signup; a later email/token callback keeps that selection.
+and amounts. The trial form validates the selected website pricelist and stores it with
+the pending application. Approval keeps that selection.
 Trial contracts use that pricelist and currency. Paid-invoice contracts explicitly
 retain the invoice currency and originating order pricelist, preventing CNY
 amounts being interpreted as USD. Incomplete base/user combinations and mixed
@@ -63,7 +128,11 @@ The bank-transfer provider supports both currencies, with manual receipt
 verification. Its instructions request confirmation of the actual bank account
 with sales. No receiving account is invented, and no real payment is simulated.
 
-## Release and rollback
+## Original single-package rollout
+
+The instructions below document the original website setup. The single-package
+pricing script is for initial setup only. Use the staging catalog procedure
+above once Supply Chain is available.
 
 Take a fresh paired `saas_master` database/filestore backup and record the active
 Git revision. Test the release in the isolated preview with cron/queue processing

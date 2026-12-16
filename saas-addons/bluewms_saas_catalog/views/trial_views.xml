@@ -1,0 +1,57 @@
+<odoo>
+    <record id="trial_list" model="ir.ui.view">
+        <field name="name">bluewms.trial.list</field>
+        <field name="model">bluewms.trial</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-muted="state == 'rejected'">
+                <field name="create_date"/>
+                <field name="organization"/>
+                <field name="contact"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="hostname"/>
+                <field name="seats"/>
+                <field name="state" widget="badge" decoration-warning="state == 'pending'" decoration-success="state == 'approved'"/>
+            </list>
+        </field>
+    </record>
+    <record id="trial_form_view" model="ir.ui.view">
+        <field name="name">bluewms.trial.form</field>
+        <field name="model">bluewms.trial</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_approve" type="object" class="btn-primary" string="Approve and provision" invisible="state != 'pending'" confirm="Confirm the applicant and domain. Approval starts the free month and queues workspace creation."/>
+                    <button name="action_reject" type="object" string="Reject" invisible="state != 'pending'" confirm="Reject this application without creating a workspace?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <h1><field name="hostname"/></h1>
+                    <group>
+                        <group string="Applicant">
+                            <field name="organization"/><field name="contact"/>
+                            <field name="phone" widget="phone"/><field name="email" widget="email"/>
+                            <field name="user_id"/><field name="create_date"/>
+                        </group>
+                        <group string="Subscription">
+                            <field name="template_id"/><field name="seats"/><field name="period"/>
+                            <field name="pricelist_id"/><field name="operator_id"/>
+                        </group>
+                    </group>
+                    <group invisible="state == 'pending'">
+                        <field name="reviewed_by"/><field name="reviewed_at"/>
+                        <field name="build_id" invisible="not build_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_trials" model="ir.actions.act_window">
+        <field name="name">Free month applications</field>
+        <field name="res_model">bluewms.trial</field>
+        <field name="view_mode">list,form</field>
+        <field name="path">bluewms-trials</field>
+    </record>
+    <menuitem id="menu_trial" name="Free month applications" parent="saas.saas_main_menu"
+              action="action_trials" sequence="9" groups="saas.group_manager"/>
+</odoo>
