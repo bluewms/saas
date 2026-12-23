@@ -33,3 +33,7 @@
 - [抓取规则](https://www.bluewms.com/robots.txt) 允许公开内容的通用抓取，管理、账户和结算路径继续限制。爬虫规则不能代替登录授权。[双语地图](https://www.bluewms.com/sitemap.xml) 动态生成。[产品摘要](https://www.bluewms.com/llms.txt) 仅为辅助索引，修改产品介绍后同步复核。
 - 新建站点或修改栏目时，核对网站和基础 URL、菜单与正文链接、301、canonical、hreflang、结构化数据、定价、登录与试用。不要将旧测试域名的全部子域名统一重定向，保留已有租户。
 - [Google 多语言网页说明](https://developers.google.com/search/docs/specialty/international/localized-versions) · [重复页面的规范网址](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) · [OpenAI 搜索爬虫](https://developers.openai.com/api/docs/bots)
+
+### 跨域缓存回归
+
+使用未登录、无查询参数的 GET 请求，依次访问测试站、正式站、测试站和正式站的同一路径。检查首页、/bluedts 和 /bluewms-plus 的中英文版本。测试站应始终带 noindex，正式站应始终可索引并带双向语言链接。Odoo 默认页面缓存键未区分主机，官网模块只允许正式域名使用这份缓存。带查询参数的请求会绕开缓存，不能单独用于这项检查。
