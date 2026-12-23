@@ -68,7 +68,7 @@ def article(lang):
             parts.append(f'<{tag}>{text}</{tag}>')
     product = ("Explore BlueDTS", "了解 BlueDTS")[i]
     contact = ("Talk to the team", "联系宝蓝团队")[i]
-    parts.append(f'<p><a href="/blue-dts">{product} →</a>　<a href="/contactus">{contact} →</a></p></div></section>')
+    parts.append(f'<p><a href="/bluedts">{product} →</a>　<a href="/contactus">{contact} →</a></p></div></section>')
     return dict(name=TITLE[i], subtitle=SUMMARY[i], teaser_manual=SUMMARY[i],
                 content=''.join(parts), website_meta_title=TITLE[i], website_meta_description=SUMMARY[i])
 
@@ -105,7 +105,7 @@ def publish(env):
         version = post.with_context(lang=lang)
         assert version.name == TITLE[index]
         assert all(row[index+1] in version.content for row in STORY if row[0] == 'h2')
-        assert 'lift.webp' in version.content and 'href="/blue-dts"' in version.content
+        assert 'lift.webp' in version.content and 'href="/bluedts"' in version.content
         print('BLUEDTS', lang, version.id, version.website_url)
     env.cr.commit()
 

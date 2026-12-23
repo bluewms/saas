@@ -10,7 +10,7 @@
                     <span class="o_blue_site_eyebrow" t-translation="off">BlueWMS 20　/　BlueWMS+</span>
                     <h1>Your warehouse.<br/>Your rules.</h1>
                     <p>BlueWMS+ helps integrators and equipment suppliers deliver custom warehouse software, from AI rule design to on-site commissioning.</p>
-                    <div class="o_blue_site_hero_actions"><a class="o_blue_site_button" href="/software">Explore BlueWMS+ <span aria-hidden="true">→</span></a><a class="o_blue_site_text_link" href="/price">Try SaaS free <span aria-hidden="true">→</span></a></div>
+                    <div class="o_blue_site_hero_actions"><a class="o_blue_site_button" href="/bluewms-plus">Explore BlueWMS+ <span aria-hidden="true">→</span></a><a class="o_blue_site_text_link" href="/price">Try SaaS free <span aria-hidden="true">→</span></a></div>
                 </div>
             </section>
             <section class="o_blue_site_hero o_blue_site_warehouse" data-blue-slide="" hidden="hidden">
@@ -19,7 +19,7 @@
                     <span class="o_blue_site_eyebrow" t-translation="off">BlueWMS SaaS</span>
                     <h2>Cloud WMS.<br/>Your way of working.</h2>
                     <p>Start with 30 modules in a private workspace. Use our AI to adapt putaway, barcodes and integrations to each site.</p>
-                    <div class="o_blue_site_hero_actions"><a class="o_blue_site_button" href="/price">Start free trial <span aria-hidden="true">→</span></a><a class="o_blue_site_text_link" href="/saas">Explore SaaS <span aria-hidden="true">→</span></a></div>
+                    <div class="o_blue_site_hero_actions"><a class="o_blue_site_button" href="/price">Start free trial <span aria-hidden="true">→</span></a><a class="o_blue_site_text_link" href="/bluewms-saas">Explore SaaS <span aria-hidden="true">→</span></a></div>
                 </div>
             </section>
             <section class="o_blue_site_hero o_blue_site_transport" data-blue-slide="" hidden="hidden">
@@ -28,7 +28,7 @@
                     <span class="o_blue_site_eyebrow" t-translation="off">WCSLink</span>
                     <h2>From a warehouse order<br/>to a robot in motion.</h2>
                     <p>Coordinate vehicles, conveyors and lifts. Trace each handoff back to the original warehouse order.</p>
-                    <div class="o_blue_site_hero_actions"><a class="o_blue_site_button" href="/wcs-link">Explore WCSLink <span aria-hidden="true">→</span></a><a class="o_blue_site_text_link" href="/contactus">Contact us <span aria-hidden="true">→</span></a></div>
+                    <div class="o_blue_site_hero_actions"><a class="o_blue_site_button" href="/wcslink">Explore WCSLink <span aria-hidden="true">→</span></a><a class="o_blue_site_text_link" href="/contactus">Contact us <span aria-hidden="true">→</span></a></div>
                 </div>
             </section>
             <section class="o_blue_site_hero o_blue_site_digital-twin" data-blue-slide="" hidden="hidden">
@@ -37,7 +37,7 @@
                     <span class="o_blue_site_eyebrow" t-translation="off">BlueDTS</span>
                     <h2>Run your factory<br/>before you build it.</h2>
                     <p>Plan the layout, simulate AGV traffic and test how materials reach the line before equipment arrives.</p>
-                    <div class="o_blue_site_hero_actions"><a class="o_blue_site_button" href="/blue-dts">Explore BlueDTS <span aria-hidden="true">→</span></a><a t-if="release and release.website_published and release.active and release.website_id == website" class="o_blue_site_text_link" t-att-href="release.website_url">Read the release story <span aria-hidden="true">→</span></a></div>
+                    <div class="o_blue_site_hero_actions"><a class="o_blue_site_button" href="/bluedts">Explore BlueDTS <span aria-hidden="true">→</span></a><a t-if="release and release.website_published and release.active and release.website_id == website" class="o_blue_site_text_link" t-att-href="release.website_url">Read the release story <span aria-hidden="true">→</span></a></div>
                 </div>
             </section>
                 <div class="o_blue_site_slide_controls">
@@ -65,7 +65,7 @@
                     <h2>BlueDTS</h2>
                     <h3>Where will the next pallet wait?</h3>
                     <p>Change the route, move a buffer or add a vehicle. Compare all three options in the same 3D factory before committing to equipment.</p>
-                    <div class="o_blue_site_hero_actions"><a class="o_blue_site_button" href="/blue-dts">Explore BlueDTS <span aria-hidden="true">→</span></a><a t-if="release and release.website_published and release.active and release.website_id == website" class="o_blue_site_text_link" t-att-href="release.website_url">Read the release story <span aria-hidden="true">→</span></a></div>
+                    <div class="o_blue_site_hero_actions"><a class="o_blue_site_button" href="/bluedts">Explore BlueDTS <span aria-hidden="true">→</span></a><a t-if="release and release.website_published and release.active and release.website_id == website" class="o_blue_site_text_link" t-att-href="release.website_url">Read the release story <span aria-hidden="true">→</span></a></div>
                 </div>
             </section>
             <section class="o_blue_site_section o_blue_site_editorial">
@@ -114,7 +114,7 @@
             </section>
         <section class="o_blue_site_section"><div class="o_blue_site_container"><div class="o_blue_site_three_grid"><article><h3>Your own workspace</h3><p>Each tenant has a separate database and access point for its users, business data and configuration.</p></article><article><h3>AI natural-language customization</h3><p>30 BlueWMS / MuK modules, with five AI domains for putaway, WCS, ERP, device protocols and barcode rules.</p></article><article><h3>Base fee + user subscriptions</h3><p>Choose monthly or annual billing for your team. Start with a trial and plan around your business.</p></article></div></div></section>
         <t t-call="bluewms_saas_website.ai_customization"/>
-        <section class="o_blue_site_section o_blue_site_tint"><div class="o_blue_site_container o_blue_site_split"><div><span class="o_blue_site_eyebrow">A SPACE FOR YOUR OPERATIONS</span><h2>Software managed together.<br/>Your business managed separately.</h2><p>The platform manages software versions, provisioning and backup capabilities. Your workspace manages products, locations, operations and rules.</p><a class="o_blue_site_text_link" href="/software">Explore the software →</a></div><img class="o_blue_site_inline_photo" src="/bluewms_saas_website/static/img/first-light.webp" alt="" loading="lazy"/></div></section>
+        <section class="o_blue_site_section o_blue_site_tint"><div class="o_blue_site_container o_blue_site_split"><div><span class="o_blue_site_eyebrow">A SPACE FOR YOUR OPERATIONS</span><h2>Software managed together.<br/>Your business managed separately.</h2><p>The platform manages software versions, provisioning and backup capabilities. Your workspace manages products, locations, operations and rules.</p><a class="o_blue_site_text_link" href="/bluewms-plus">Explore the software →</a></div><img class="o_blue_site_inline_photo" src="/bluewms_saas_website/static/img/first-light.webp" alt="" loading="lazy"/></div></section>
         <section class="o_blue_site_section"><div class="o_blue_site_container"><div class="o_blue_site_section_heading"><div><span class="o_blue_site_eyebrow">HOW IT STARTS</span><h2>From choosing a plan<br/>to your first warehouse operation.</h2></div></div><div class="o_blue_site_four_steps"><article><span>01</span><h3>Choose a subscription</h3><p>Confirm your users and monthly or annual billing period.</p></article><article><span>02</span><h3>Verify your email</h3><p>Enter your company details and workspace subdomain.</p></article><article><span>03</span><h3>Open your workspace</h3><p>The platform provisions a tenant from the prepared package template.</p></article><article><span>04</span><h3>Configure and use</h3><p>Prepare products, locations, rules and project connections.</p></article></div></div></section>
         <section class="o_blue_site_section o_blue_site_faq"><div class="o_blue_site_container o_blue_site_split"><div><span class="o_blue_site_eyebrow">GOOD QUESTIONS</span><h2>Before you start,<br/>a few useful answers.</h2></div><div><details open="open"><summary>How do I start my free month?</summary><p>Choose your package, users and billing period on the pricing page. Verify your email to open the workspace. Your selected subscription terms apply after the trial.</p></details><details><summary>What is the difference between monthly and annual billing?</summary><p>Monthly pricing is USD 100 + USD 25 per user. Annual pricing is USD 1,000 + USD 250 per user. CNY quotations use a fixed USD 1 = CNY 6 ratio.</p></details><details><summary>What can AI customize?</summary><p>Customize putaway policies, WCS tasks, ERP mapping, device protocols and barcode rules in natural language. Validate and review drafts before publishing. Talk to the BlueWMS+ team about new complex functionality.</p></details><details><summary>Are ERP, equipment and AI connections ready immediately?</summary><p>The plan includes the software modules. ERP, equipment and AI service connections must be configured and validated for the project.</p></details><details><summary>Can I move gradually from a manual to an automated warehouse?</summary><p>Start with inventory, barcodes and workflows, then connect ERP, WCS and automation as your business evolves. Confirm the integration scope for each project.</p></details></div></div></section>
         <t t-call="bluewms_saas_website.cta"/>

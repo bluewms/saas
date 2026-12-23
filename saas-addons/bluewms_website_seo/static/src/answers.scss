@@ -1,0 +1,44 @@
+.o_blue_answers {
+    .o_blue_answers_grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: clamp(32px, 7vw, 104px);
+        @media (max-width: 800px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+    h2 {
+        margin: 12px 0 24px;
+        font-size: clamp(28px, 3vw, 42px);
+    }
+    h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        line-height: 1.45;
+    }
+    article + article {
+        margin-top: 22px;
+        padding-top: 22px;
+        border-top: 1px solid #dce3eb;
+    }
+    article p {
+        margin: 0;
+        color: #53647a;
+        line-height: 1.8;
+    }
+    .o_blue_quote_link {
+        display: grid;
+        gap: 4px;
+        padding: 14px 0;
+        border-top: 1px solid #dce3eb;
+        color: #53647a;
+        font-size: 15px;
+        strong {
+            color: #105bea;
+            font-size: 19px;
+        }
+        &:hover strong {
+            text-decoration: underline;
+        }
+    }
+}

@@ -12,7 +12,7 @@
                         <button type="button" t-att-class="'o_blue_site_nav_parent o_no_wait_lazy_js is_active' if menu._is_active() else 'o_blue_site_nav_parent o_no_wait_lazy_js'" data-blue-submenu-toggle="true" aria-expanded="false" t-att-aria-controls="'bluewms-submenu-%s' % menu.id"><span t-field="menu.name"/><i class="o_blue_site_chevron" aria-hidden="true"/></button>
                         <div class="o_blue_site_submenu" t-att-id="'bluewms-submenu-%s' % menu.id" hidden="hidden">
                             <a href="/products" class="o_blue_site_submenu_overview">All products <span aria-hidden="true">↗</span></a>
-                            <a t-foreach="menu.child_id" t-as="product" t-att-href="product.url" t-att-class="'is_active' if product._is_active() else ''"><span t-field="product.name"/><small t-if="product.url == '/software'">Partner development and on-site deployment support</small><small t-elif="product.url == '/saas'">AI-powered customizable SaaS</small><small t-elif="product.url == '/wcs-link'">Connect business operations to equipment execution</small><small t-elif="product.url == '/blue-dts'">Warehouse simulation and digital twins</small></a>
+                            <a t-foreach="menu.child_id" t-as="product" t-att-href="product.url" t-att-class="'is_active' if product._is_active() else ''"><span t-field="product.name"/><small t-if="product.url == '/bluewms-plus'">Partner development and on-site deployment support</small><small t-elif="product.url == '/bluewms-saas'">AI-powered customizable SaaS</small><small t-elif="product.url == '/wcslink'">Connect business operations to equipment execution</small><small t-elif="product.url == '/bluedts'">Warehouse simulation and digital twins</small></a>
                         </div>
                     </div>
                     <a t-else="" t-att-href="menu.url" t-att-class="'is_active' if menu._is_active() else ''"><span t-field="menu.name"/></a>
@@ -32,7 +32,7 @@
         <div class="o_blue_site_container">
             <div class="o_blue_site_footer_top">
                 <div><a class="o_blue_site_footer_brand" href="/">BlueWMS<span>®</span></a><p>A more organized warehouse.<br/>Simpler logistics.</p></div>
-                <div><h3>Products</h3><a href="/software">BlueWMS+ · Partner solutions</a><a href="/saas">BlueWMS SaaS · AI customization</a><a href="/wcs-link">WCSLink</a><a href="/blue-dts">BlueDTS</a></div>
+                <div><h3>Products</h3><a href="/bluewms-plus">BlueWMS+ · Partner solutions</a><a href="/bluewms-saas">BlueWMS SaaS · AI customization</a><a href="/wcslink">WCSLink</a><a href="/bluedts">BlueDTS</a></div>
                 <div><h3>Explore</h3><a href="/blog">Blog and product updates</a><a href="/price">SaaS plans and pricing</a><a href="/contactus#about">About BlueWMS</a><a href="/contactus">Contact BlueWMS</a><a href="/privacy">Privacy policy</a></div>
                 <div><h3>Let's talk</h3><a class="o_blue_site_footer_email" href="mailto:lang@bluewms.com">lang@bluewms.com <span aria-hidden="true">↗</span></a><a href="tel:4008533551">400 853 3551</a><p class="o_blue_site_footer_address">Ningbo, China<br/>6 Longxing Road, Yinzhou District</p></div>
             </div>

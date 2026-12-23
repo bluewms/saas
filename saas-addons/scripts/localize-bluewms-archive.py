@@ -66,7 +66,7 @@ for source_id, (title, teaser, sections) in articles.items():
         body += '<h2>' + escape(heading) + '</h2><p>' + escape(paragraph) + '</p>'
     body += '<p><a href="' + escape(canonical, quote=True) + '">Read the complete original Chinese article and view its images and attachments →</a></p>'
     if source_id == 627:
-        body += '<p><a href="/en/software">Explore the current BlueWMS+ partner product →</a></p>'
+        body += '<p><a href="/en/bluewms-plus">Explore the current BlueWMS+ partner product →</a></p>'
     body += '</div>'
     post.with_context(lang='en_US').write({'name': title, 'subtitle': teaser, 'teaser_manual': teaser, 'website_meta_title': title, 'website_meta_description': teaser})
     post.with_context(lang='zh_CN').write({key: value for key, value in original.items() if key != 'content'})

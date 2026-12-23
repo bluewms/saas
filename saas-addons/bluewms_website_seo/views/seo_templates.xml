@@ -1,0 +1,57 @@
+<odoo>
+    <template id="blue_public_head" inherit_id="website.layout" priority="11000">
+        <xpath expr="//t[@t-if='not title']" position="before">
+            <t t-set="blue" t-value="website._blue_discovery()"/>
+        </xpath>
+        <xpath expr="//t[@t-set='no_index']" position="after">
+            <t t-set="no_index" t-value="no_index or website._blue_private_page()"/>
+        </xpath>
+        <xpath expr="//t[@t-set='x_icon']" position="before">
+            <t t-if="blue">
+                <t t-set="title" t-value="blue['title']"/>
+                <t t-set="structured_data" t-value="blue['graph']"/>
+            </t>
+        </xpath>
+        <xpath expr="//meta[@name='description']" position="before">
+            <t t-if="blue" t-set="meta_description" t-value="blue['summary']"/>
+        </xpath>
+        <xpath expr="//t[@t-set='opengraph_meta']" position="after">
+            <t t-if="blue" t-set="opengraph_meta" t-value="{
+                'og:title': blue['title'], 'og:description': blue['summary'], 'og:url': blue['url'],
+                'og:type': 'website', 'og:site_name': 'BlueWMS', 'og:image': blue['image'],
+                'og:locale': 'en_US' if blue['en'] else 'zh_CN',
+            }"/>
+        </xpath>
+        <xpath expr="//t[@t-set='twitter_meta']" position="after">
+            <t t-if="blue" t-set="twitter_meta" t-value="{
+                'twitter:card': 'summary_large_image', 'twitter:image': blue['image'],
+                'twitter:title': blue['title'], 'twitter:description': blue['summary'],
+            }"/>
+        </xpath>
+        <xpath expr="//main" position="inside">
+            <section t-if="blue and blue['questions']" class="o_blue_answers o_blue_site_section o_blue_site_tint" t-translation="off">
+                <div class="o_blue_site_container o_blue_answers_grid">
+                    <div>
+                        <span class="o_blue_site_eyebrow" t-out="blue['name']"/>
+                        <h2 t-out="'Planning your project' if blue['en'] else '项目选型问答'"/>
+                        <a t-foreach="blue['offers']" t-as="offer" class="o_blue_quote_link" t-att-href="offer['url']">
+                            <span t-out="offer['name']"/>
+                            <strong><t t-out="offer['priceCurrency']"/> <t t-out="'{:,.2f}'.format(offer['price']).rstrip('0').rstrip('.')"/> ↗</strong>
+                        </a>
+                    </div>
+                    <div>
+                        <article t-foreach="blue['questions']" t-as="item">
+                            <h3 t-out="item[0]"/>
+                            <p t-out="item[1]"/>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </xpath>
+    </template>
+    <template id="domestic_access" inherit_id="bluewms_saas_website.blue_dts" priority="12000">
+        <xpath expr="//div[hasclass('o_blue_site_hero_actions')]/a[@href='https://bluedts.com/']" position="after">
+            <a href="https://dts.bluewms.com/" class="o_blue_site_text_link" target="_blank" rel="noopener noreferrer" t-translation="off"><t t-out="'Mainland China access' if request.lang.code == 'en_US' else '国内加速入口'"/> ↗</a>
+        </xpath>
+    </template>
+</odoo>

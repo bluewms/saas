@@ -2,19 +2,19 @@
 <odoo>
     <template id="product_cards" name="BlueWMS product family">
         <div class="o_blue_site_product_grid o_blue_site_container">
-            <a class="o_blue_site_product_card" href="/software">
+            <a class="o_blue_site_product_card" href="/bluewms-plus">
                 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9 16 3l12 6-12 6L4 9Zm0 7 12 6 6-3M4 23l12 6 4-2m6-10v10m-5-5h10"/></svg>
                 <div><h3 t-translation="off">BlueWMS+</h3><p>Custom development for partners</p></div><span aria-hidden="true">↗</span>
             </a>
-            <a class="o_blue_site_product_card" href="/saas">
+            <a class="o_blue_site_product_card" href="/bluewms-saas">
                 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 25H8a6 6 0 0 1-1-12 9 9 0 0 1 18-1 6.5 6.5 0 0 1-1 13h-2M16 13v15m-5-10 5-5 5 5"/></svg>
                 <div><h3 t-translation="off">BlueWMS SaaS</h3><p>Cloud WMS with AI customization</p></div><span aria-hidden="true">↗</span>
             </a>
-            <a class="o_blue_site_product_card" href="/wcs-link">
+            <a class="o_blue_site_product_card" href="/wcslink">
                 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 4h9v8H3zM20 20h9v8h-9zM16 8h6q3 0 3 3v4m-4-4 4 4 4-4M16 24h-6q-3 0-3-3v-4m-4 4 4-4 4 4"/></svg>
                 <div><h3 t-translation="off">WCSLink</h3><p>Equipment control and task routing</p></div><span aria-hidden="true">↗</span>
             </a>
-            <a class="o_blue_site_product_card" href="/blue-dts">
+            <a class="o_blue_site_product_card" href="/bluedts">
                 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 29 9v14l-13 7L3 23V9zM3 9l13 7 13-7M16 30V16M9.5 5.5l13 7v7L16 23l-6.5-3.5v-7l13-7"/></svg>
                 <div><h3 t-translation="off">BlueDTS</h3><p>Factory simulation and digital twins</p></div><span aria-hidden="true">↗</span>
             </a>
@@ -60,9 +60,9 @@
                         <a class="o_blue_site_text_link" href="/contactus">Work with us <span aria-hidden="true">→</span></a>
                     </div>
                     <div class="o_blue_site_chain">
-                        <a href="/blue-dts"><small>01</small><div><h3>Plan with BlueDTS</h3><p>Compare layouts and test line supply during a peak shift before choosing equipment.</p></div></a>
+                        <a href="/bluedts"><small>01</small><div><h3>Plan with BlueDTS</h3><p>Compare layouts and test line supply during a peak shift before choosing equipment.</p></div></a>
                         <a href="/products"><small>02</small><div><h3>Deploy BlueWMS+ or BlueWMS SaaS</h3><p>Choose custom development or a cloud subscription. Tailor the rules with AI in either product.</p></div></a>
-                        <a href="/wcs-link"><small>03</small><div><h3>Connect equipment with WCSLink</h3><p>Coordinate vehicles, conveyors and lifts. Feed actual task times back into the next design review.</p></div></a>
+                        <a href="/wcslink"><small>03</small><div><h3>Connect equipment with WCSLink</h3><p>Coordinate vehicles, conveyors and lifts. Feed actual task times back into the next design review.</p></div></a>
                     </div>
                 </div>
             </section>
@@ -90,7 +90,7 @@
                     <span class="o_blue_site_eyebrow" t-translation="off">WCSLink</span>
                     <h1>From warehouse tasks<br/>to equipment control</h1>
                     <p>Connect business orders to AGVs, conveyors and automated storage. Track each instruction, handoff and confirmation.</p>
-                    <div class="o_blue_site_hero_actions"><a class="o_blue_site_button" href="/contactus">Discuss a project <span aria-hidden="true">→</span></a><a class="o_blue_site_text_link" href="/blue-dts">Explore simulation <span aria-hidden="true">→</span></a></div>
+                    <div class="o_blue_site_hero_actions"><a class="o_blue_site_button" href="/contactus">Discuss a project <span aria-hidden="true">→</span></a><a class="o_blue_site_text_link" href="/bluedts">Explore simulation <span aria-hidden="true">→</span></a></div>
                 </div>
             </section>
             <section class="o_blue_site_section"><div class="o_blue_site_container"><div class="o_blue_site_three_grid"><article><h3>Organize equipment tasks</h3><p>Arrange moves, waits and confirmations into workflow steps that connect business documents to equipment tasks.</p></article><article><h3>Connect on-site systems</h3><p>Integrate dispatch systems and equipment interfaces for AGVs, conveyors and automated storage projects.</p></article><article><h3>Close the feedback loop</h3><p>Link instructions, equipment status and execution results to support troubleshooting and downstream workflows.</p></article></div></div></section>
